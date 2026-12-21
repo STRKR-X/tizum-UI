@@ -44,7 +44,7 @@ export function Card({ title, right, children, gap = 16 }: { title: ReactNode; r
   return (
     <UiCard className="rounded-[18px] p-6 shadow-none" style={{ gap }}>
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <h2 className="text-xl font-semibold">{title}</h2>
+        <h2 className="text-[20px] font-semibold">{title}</h2>
         {right}
       </div>
       {children}

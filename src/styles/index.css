@@ -1,8 +1,5 @@
-/* "legacy" = design CSS from the mockups; Tailwind utilities always win over it. */
-@layer theme, base, legacy, components, utilities;
 @import "tailwindcss";
 @import "tw-animate-css";
-@import "./global.css" layer(legacy);
 
 @custom-variant dark (&:is(.dark *));
 
@@ -105,5 +102,19 @@
   }
   body {
     @apply bg-background text-foreground font-sans antialiased;
+  }
+  #root {
+    min-height: 100vh;
+  }
+  a {
+    color: var(--primary);
+    text-decoration: none;
+  }
+  a:hover {
+    text-decoration: underline;
+  }
+  :focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
   }
 }

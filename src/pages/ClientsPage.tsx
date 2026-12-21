@@ -6,7 +6,431 @@ export default function ClientsPage() {
   const act = useAct()
   return (
     <>
-<main style={{"flex":"999 1 600px","minWidth":"0","padding":"32px 40px 40px","boxSizing":"border-box","display":"flex","flexDirection":"column","gap":"24px"}}><header style={{"display":"flex","flexWrap":"wrap","alignItems":"flex-start","justifyContent":"space-between","gap":"16px"}}><div style={{"display":"flex","flexDirection":"column","gap":"8px"}}><h1 style={{"margin":"0","fontSize":"34px","fontWeight":"700","letterSpacing":"-0.01em"}}>Mijozlar</h1><span className="muted" style={{"fontSize":"17px"}}>1 248 ta mijoz · 37 tasida qarz bor</span></div><Button type="button" size="lg" onClick={act("Yangi mijoz")}><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true"><path d="M12 5v14M5 12h14" /></svg>Yangi mijoz</Button></header><div style={{"display":"flex","flexWrap":"wrap","gap":"24px","alignItems":"flex-start"}}><section className="card" style={{"flex":"999 1 560px","minWidth":"0","display":"flex","flexDirection":"column","gap":"16px","paddingBottom":"10px"}}><div style={{"display":"flex","flexWrap":"wrap","gap":"12px","justifyContent":"space-between","alignItems":"center"}}><ChipGroup as="div" defaultOn={["0"]} style={{"display":"flex","flexWrap":"wrap","gap":"10px"}}><Chip value="0">Hammasi</Chip><Chip value="1">Qarzdorlar · 37</Chip><Chip value="2">Avansli · 12</Chip><Chip value="3">Doimiy · 214</Chip></ChipGroup><label className="field" style={{"width":"280px","maxWidth":"100%"}}><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#6B7280" strokeWidth="1.8" aria-hidden="true"><circle cx="11" cy="11" r="7" /><path d="M20 20l-3.5-3.5" /></svg><span className="sr">Ism yoki telefon</span><input placeholder="Ism yoki telefon" defaultValue="" /></label></div><div style={{"overflowX":"auto","margin":"0 -24px"}}><table className="t" style={{"minWidth":"620px"}}><thead><tr><th scope="col" style={{"width":"42%","paddingLeft":"24px"}}>Mijoz</th><th scope="col" style={{"width":"14%"}}>Yo'nalish</th><th scope="col" style={{"width":"13%"}}>Buyurtma</th><th scope="col" style={{"width":"13%"}}>Oxirgi</th><th scope="col" className="r" style={{"width":"18%","paddingRight":"24px"}}>Balans</th></tr></thead><SelTbody defaultIndex={2}><tr><th scope="row" style={{"paddingLeft":"24px"}}><div style={{"display":"flex","alignItems":"center","gap":"12px"}}><div className="av" style={{"width":"36px","height":"36px","background":"#E3F3F6","color":"#0F7C8F"}}>LS</div><div><div style={{"fontWeight":"600"}}>Lola Saidova</div><div className="muted" style={{"fontSize":"14px"}}>+998 93 411 20 08</div></div></div></th><td><span className="dot" title="Gilam" style={{"background":"#0F7C8F","marginRight":"4px"}} /></td><td>4</td><td>20.12</td><td className="r" style={{"paddingRight":"24px","color":"#9CA3AF"}}>0</td></tr><tr><th scope="row" style={{"paddingLeft":"24px"}}><div style={{"display":"flex","alignItems":"center","gap":"12px"}}><div className="av" style={{"width":"36px","height":"36px","background":"#E3F3F6","color":"#0F7C8F"}}>AK</div><div><div style={{"fontWeight":"600"}}>Azizbek Karimov</div><div className="muted" style={{"fontSize":"14px"}}>+998 90 123 45 67</div></div></div></th><td><span className="dot" title="Ximchistka" style={{"background":"#7C4DDB","marginRight":"4px"}} /><span className="dot" title="Gilam" style={{"background":"#0F7C8F","marginRight":"4px"}} /></td><td>7</td><td>19.12</td><td className="r" style={{"paddingRight":"24px","color":"#C62828","fontWeight":"600"}}>−105 000</td></tr><tr><th scope="row" style={{"paddingLeft":"24px"}}><div style={{"display":"flex","alignItems":"center","gap":"12px"}}><div className="av" style={{"width":"36px","height":"36px","background":"#E3F3F6","color":"#0F7C8F"}}>SA</div><div><div style={{"fontWeight":"600"}}>Sardor Aliyev</div><div className="muted" style={{"fontSize":"14px"}}>+998 99 870 02 33</div></div></div></th><td><span className="dot" title="Gilam" style={{"background":"#0F7C8F","marginRight":"4px"}} /><span className="dot" title="Ximchistka" style={{"background":"#7C4DDB","marginRight":"4px"}} /></td><td>9</td><td>17.12</td><td className="r" style={{"paddingRight":"24px","color":"#C62828","fontWeight":"600"}}>−190 000</td></tr><tr><th scope="row" style={{"paddingLeft":"24px"}}><div style={{"display":"flex","alignItems":"center","gap":"12px"}}><div className="av" style={{"width":"36px","height":"36px","background":"#E3F3F6","color":"#0F7C8F"}}>NU</div><div><div style={{"fontWeight":"600"}}>Nodira Usmonova</div><div className="muted" style={{"fontSize":"14px"}}>+998 90 755 31 14</div></div></div></th><td><span className="dot" title="Cleaning" style={{"background":"#2F6FE4","marginRight":"4px"}} /></td><td>1</td><td>19.12</td><td className="r" style={{"paddingRight":"24px","color":"#18794E","fontWeight":"600"}}>+200 000</td></tr><tr><th scope="row" style={{"paddingLeft":"24px"}}><div style={{"display":"flex","alignItems":"center","gap":"12px"}}><div className="av" style={{"width":"36px","height":"36px","background":"#E3F3F6","color":"#0F7C8F"}}>GQ</div><div><div style={{"fontWeight":"600"}}>Gulnora Qodirova</div><div className="muted" style={{"fontSize":"14px"}}>+998 91 345 76 12</div></div></div></th><td><span className="dot" title="Gilam" style={{"background":"#0F7C8F","marginRight":"4px"}} /></td><td>3</td><td>16.12</td><td className="r" style={{"paddingRight":"24px","color":"#C62828","fontWeight":"600"}}>−60 000</td></tr><tr><th scope="row" style={{"paddingLeft":"24px"}}><div style={{"display":"flex","alignItems":"center","gap":"12px"}}><div className="av" style={{"width":"36px","height":"36px","background":"#E3F3F6","color":"#0F7C8F"}}>KY</div><div><div style={{"fontWeight":"600"}}>Kamola Yusupova</div><div className="muted" style={{"fontSize":"14px"}}>+998 94 618 55 90</div></div></div></th><td><span className="dot" title="Ximchistka" style={{"background":"#7C4DDB","marginRight":"4px"}} /></td><td>12</td><td>15.12</td><td className="r" style={{"paddingRight":"24px","color":"#9CA3AF"}}>0</td></tr><tr><th scope="row" style={{"paddingLeft":"24px"}}><div style={{"display":"flex","alignItems":"center","gap":"12px"}}><div className="av" style={{"width":"36px","height":"36px","background":"#E3F3F6","color":"#0F7C8F"}}>JE</div><div><div style={{"fontWeight":"600"}}>Javlon Ergashev</div><div className="muted" style={{"fontSize":"14px"}}>+998 90 902 61 77</div></div></div></th><td><span className="dot" title="Ximchistka" style={{"background":"#7C4DDB","marginRight":"4px"}} /><span className="dot" title="Cleaning" style={{"background":"#2F6FE4","marginRight":"4px"}} /></td><td>5</td><td>14.12</td><td className="r" style={{"paddingRight":"24px","color":"#9CA3AF"}}>0</td></tr><tr><th scope="row" style={{"paddingLeft":"24px"}}><div style={{"display":"flex","alignItems":"center","gap":"12px"}}><div className="av" style={{"width":"36px","height":"36px","background":"#E3F3F6","color":"#0F7C8F"}}>NI</div><div><div style={{"fontWeight":"600"}}>«Nur Invest» ofisi</div><div className="muted" style={{"fontSize":"14px"}}>+998 71 200 44 10</div></div></div></th><td><span className="dot" title="Cleaning" style={{"background":"#2F6FE4","marginRight":"4px"}} /></td><td>8</td><td>14.12</td><td className="r" style={{"paddingRight":"24px","color":"#9CA3AF"}}>0</td></tr><tr><th scope="row" style={{"paddingLeft":"24px"}}><div style={{"display":"flex","alignItems":"center","gap":"12px"}}><div className="av" style={{"width":"36px","height":"36px","background":"#E3F3F6","color":"#0F7C8F"}}>BN</div><div><div style={{"fontWeight":"600"}}>Bekzod Nurmatov</div><div className="muted" style={{"fontSize":"14px"}}>+998 97 220 18 40</div></div></div></th><td><span className="dot" title="Cleaning" style={{"background":"#2F6FE4","marginRight":"4px"}} /></td><td>2</td><td>18.12</td><td className="r" style={{"paddingRight":"24px","color":"#C62828","fontWeight":"600"}}>−450 000</td></tr></SelTbody></table></div></section><aside style={{"flex":"1 1 320px","maxWidth":"400px","display":"flex","flexDirection":"column","gap":"24px"}}><section className="card" style={{"display":"flex","flexDirection":"column","gap":"16px"}}><div style={{"display":"flex","alignItems":"center","gap":"14px"}}><div className="av" style={{"width":"56px","height":"56px","background":"#E3F3F6","color":"#0F7C8F"}}>SA</div><div style={{"display":"flex","flexDirection":"column","gap":"2px"}}><span style={{"fontWeight":"700","fontSize":"20px"}}>Sardor Aliyev</span><span className="muted" style={{"fontSize":"15px"}}>+998 99 870 02 33</span></div></div><div style={{"display":"flex","flexWrap":"wrap","gap":"8px"}}><StatusBadge tone="b-teal">Telegram ulangan</StatusBadge><StatusBadge tone="b-gray">2023-yildan</StatusBadge></div><span style={{"display":"flex","gap":"8px","fontSize":"15px","alignItems":"flex-start"}}><span className="muted" style={{"marginTop":"1px"}}><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" aria-hidden="true"><path d="M12 21s7-6.5 7-12a7 7 0 0 0-14 0c0 5.5 7 12 7 12z" /><circle cx="12" cy="9" r="2.5" /></svg></span>Al-Farg'oniy ko'chasi, 24-uy</span><div style={{"display":"grid","gridTemplateColumns":"repeat(3, minmax(0, 1fr))","gap":"10px"}}><div className="tile"><div className="lbl">Soni</div><div className="v" style={{"fontSize":"18px"}}>9</div></div><div className="tile"><div className="lbl">Jami</div><div className="v" style={{"fontSize":"18px"}}>2,3 mln</div></div><div className="tile" style={{"borderColor":"#F5C2C2","background":"#FEF6F6"}}><div className="lbl" style={{"color":"#C62828"}}>Qarz</div><div className="v" style={{"fontSize":"18px","color":"#C62828"}}>190 000</div></div></div><Button type="button" size="lg" onClick={act("Qarz eslatmasi yuborish")}><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true"><path d="M21 3L3 10l7 3 3 7z" /><path d="M10 13l11-10" /></svg>Qarz eslatmasi yuborish</Button><NewOrderButton variant="outline"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true"><path d="M12 5v14M5 12h14" /></svg>Yangi buyurtma</NewOrderButton></section><section className="card" style={{"display":"flex","flexDirection":"column","gap":"6px"}}><h2 className="h2" style={{"fontSize":"18px"}}>So'nggi buyurtmalar</h2><div className="list"><div><span><b style={{"fontWeight":"600"}}>#1046</b> · Gilam · 2 ta</span><StatusBadge tone="b-blue">Yo'lda</StatusBadge></div><div><span><b style={{"fontWeight":"600"}}>#1001</b> · Ximchistka · 3 ta</span><StatusBadge tone="b-gray">Topshirildi</StatusBadge></div><div><span><b style={{"fontWeight":"600"}}>#0954</b> · Gilam · 4 ta</span><StatusBadge tone="b-gray">Topshirildi</StatusBadge></div></div></section></aside></div></main>
+      <main className="flex min-w-0 flex-[999_1_600px] flex-col gap-6 px-10 pt-8 pb-10">
+        <header className="flex flex-wrap items-start justify-between gap-4">
+          <div className="flex flex-col gap-2">
+            <h1 className="text-[34px] font-bold tracking-[-0.01em]">Mijozlar</h1>
+            <span className="text-[17px] text-muted-foreground">1 248 ta mijoz · 37 tasida qarz bor</span>
+          </div>
+          <Button type="button" size="lg" onClick={act('Yangi mijoz')}>
+            <svg
+              width="18"
+              height="18"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2"
+              aria-hidden="true"
+            >
+              <path d="M12 5v14M5 12h14" />
+            </svg>
+            Yangi mijoz
+          </Button>
+        </header>
+        <div className="flex flex-wrap items-start gap-6">
+          <section className="flex min-w-0 flex-[999_1_560px] flex-col gap-4 rounded-[18px] border bg-white p-6 pb-2.5">
+            <div className="flex flex-wrap items-center justify-between gap-3">
+              <ChipGroup as="div" defaultOn={['0']} className="flex flex-wrap gap-2.5">
+                <Chip value="0">Hammasi</Chip>
+                <Chip value="1">Qarzdorlar · 37</Chip>
+                <Chip value="2">Avansli · 12</Chip>
+                <Chip value="3">Doimiy · 214</Chip>
+              </ChipGroup>
+              <label className="flex h-12 w-70 max-w-full items-center gap-2.5 rounded-xl border bg-white px-4 focus-within:border-ring focus-within:ring-[3px] focus-within:ring-ring/50">
+                <svg
+                  width="18"
+                  height="18"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="#6B7280"
+                  strokeWidth="1.8"
+                  aria-hidden="true"
+                >
+                  <circle cx="11" cy="11" r="7" />
+                  <path d="M20 20l-3.5-3.5" />
+                </svg>
+                <span className="sr-only">Ism yoki telefon</span>
+                <input
+                  className="min-w-0 flex-1 border-0 bg-transparent text-base outline-none"
+                  placeholder="Ism yoki telefon"
+                  defaultValue=""
+                />
+              </label>
+            </div>
+            <div className="-mx-6 my-0 overflow-x-auto">
+              <table className="w-full min-w-[620px] border-separate border-spacing-0 overflow-clip text-[15px]">
+                <thead>
+                  <tr>
+                    <th
+                      scope="col"
+                      className="w-[42%] border-b border-[#F0F1F3] px-3 py-3.5 pl-6 text-left align-middle text-[13px] font-medium text-muted-foreground"
+                    >
+                      Mijoz
+                    </th>
+                    <th
+                      scope="col"
+                      className="w-[14%] border-b border-[#F0F1F3] px-3 py-3.5 text-left align-middle text-[13px] font-medium text-muted-foreground"
+                    >
+                      Yo'nalish
+                    </th>
+                    <th
+                      scope="col"
+                      className="w-[13%] border-b border-[#F0F1F3] px-3 py-3.5 text-left align-middle text-[13px] font-medium text-muted-foreground"
+                    >
+                      Buyurtma
+                    </th>
+                    <th
+                      scope="col"
+                      className="w-[13%] border-b border-[#F0F1F3] px-3 py-3.5 text-left align-middle text-[13px] font-medium text-muted-foreground"
+                    >
+                      Oxirgi
+                    </th>
+                    <th
+                      scope="col"
+                      className="w-[18%] border-b border-[#F0F1F3] px-3 py-3.5 pr-6 text-right align-middle text-[13px] font-medium text-muted-foreground"
+                    >
+                      Balans
+                    </th>
+                  </tr>
+                </thead>
+                <SelTbody defaultIndex={2}>
+                  <tr className="transition-colors hover:bg-[#FAFBFC] [&:last-child>*]:border-b-0">
+                    <th
+                      scope="row"
+                      className="border-b border-[#F0F1F3] px-3 py-3.5 pl-6 text-left align-middle font-normal"
+                    >
+                      <div className="flex items-center gap-3">
+                        <div className="flex size-9 h-9 w-9 shrink-0 items-center justify-center rounded-full bg-accent text-[13px] font-semibold text-primary">
+                          LS
+                        </div>
+                        <div>
+                          <div className="font-semibold">Lola Saidova</div>
+                          <div className="text-[14px] text-muted-foreground">+998 93 411 20 08</div>
+                        </div>
+                      </div>
+                    </th>
+                    <td className="border-b border-[#F0F1F3] px-3 py-3.5 text-left align-middle">
+                      <span className="mr-1 inline-block size-2 shrink-0 rounded-full bg-primary" title="Gilam" />
+                    </td>
+                    <td className="border-b border-[#F0F1F3] px-3 py-3.5 text-left align-middle">4</td>
+                    <td className="border-b border-[#F0F1F3] px-3 py-3.5 text-left align-middle">20.12</td>
+                    <td className="border-b border-[#F0F1F3] px-3 py-3.5 pr-6 text-right align-middle text-[#9CA3AF]">
+                      0
+                    </td>
+                  </tr>
+                  <tr className="transition-colors hover:bg-[#FAFBFC] [&:last-child>*]:border-b-0">
+                    <th
+                      scope="row"
+                      className="border-b border-[#F0F1F3] px-3 py-3.5 pl-6 text-left align-middle font-normal"
+                    >
+                      <div className="flex items-center gap-3">
+                        <div className="flex size-9 h-9 w-9 shrink-0 items-center justify-center rounded-full bg-accent text-[13px] font-semibold text-primary">
+                          AK
+                        </div>
+                        <div>
+                          <div className="font-semibold">Azizbek Karimov</div>
+                          <div className="text-[14px] text-muted-foreground">+998 90 123 45 67</div>
+                        </div>
+                      </div>
+                    </th>
+                    <td className="border-b border-[#F0F1F3] px-3 py-3.5 text-left align-middle">
+                      <span
+                        className="mr-1 inline-block size-2 shrink-0 rounded-full bg-[#7C4DDB]"
+                        title="Ximchistka"
+                      />
+                      <span className="mr-1 inline-block size-2 shrink-0 rounded-full bg-primary" title="Gilam" />
+                    </td>
+                    <td className="border-b border-[#F0F1F3] px-3 py-3.5 text-left align-middle">7</td>
+                    <td className="border-b border-[#F0F1F3] px-3 py-3.5 text-left align-middle">19.12</td>
+                    <td className="border-b border-[#F0F1F3] px-3 py-3.5 pr-6 text-right align-middle font-semibold text-destructive">
+                      −105 000
+                    </td>
+                  </tr>
+                  <tr className="transition-colors hover:bg-[#FAFBFC] [&:last-child>*]:border-b-0">
+                    <th
+                      scope="row"
+                      className="border-b border-[#F0F1F3] px-3 py-3.5 pl-6 text-left align-middle font-normal"
+                    >
+                      <div className="flex items-center gap-3">
+                        <div className="flex size-9 h-9 w-9 shrink-0 items-center justify-center rounded-full bg-accent text-[13px] font-semibold text-primary">
+                          SA
+                        </div>
+                        <div>
+                          <div className="font-semibold">Sardor Aliyev</div>
+                          <div className="text-[14px] text-muted-foreground">+998 99 870 02 33</div>
+                        </div>
+                      </div>
+                    </th>
+                    <td className="border-b border-[#F0F1F3] px-3 py-3.5 text-left align-middle">
+                      <span className="mr-1 inline-block size-2 shrink-0 rounded-full bg-primary" title="Gilam" />
+                      <span
+                        className="mr-1 inline-block size-2 shrink-0 rounded-full bg-[#7C4DDB]"
+                        title="Ximchistka"
+                      />
+                    </td>
+                    <td className="border-b border-[#F0F1F3] px-3 py-3.5 text-left align-middle">9</td>
+                    <td className="border-b border-[#F0F1F3] px-3 py-3.5 text-left align-middle">17.12</td>
+                    <td className="border-b border-[#F0F1F3] px-3 py-3.5 pr-6 text-right align-middle font-semibold text-destructive">
+                      −190 000
+                    </td>
+                  </tr>
+                  <tr className="transition-colors hover:bg-[#FAFBFC] [&:last-child>*]:border-b-0">
+                    <th
+                      scope="row"
+                      className="border-b border-[#F0F1F3] px-3 py-3.5 pl-6 text-left align-middle font-normal"
+                    >
+                      <div className="flex items-center gap-3">
+                        <div className="flex size-9 h-9 w-9 shrink-0 items-center justify-center rounded-full bg-accent text-[13px] font-semibold text-primary">
+                          NU
+                        </div>
+                        <div>
+                          <div className="font-semibold">Nodira Usmonova</div>
+                          <div className="text-[14px] text-muted-foreground">+998 90 755 31 14</div>
+                        </div>
+                      </div>
+                    </th>
+                    <td className="border-b border-[#F0F1F3] px-3 py-3.5 text-left align-middle">
+                      <span className="mr-1 inline-block size-2 shrink-0 rounded-full bg-[#2F6FE4]" title="Cleaning" />
+                    </td>
+                    <td className="border-b border-[#F0F1F3] px-3 py-3.5 text-left align-middle">1</td>
+                    <td className="border-b border-[#F0F1F3] px-3 py-3.5 text-left align-middle">19.12</td>
+                    <td className="border-b border-[#F0F1F3] px-3 py-3.5 pr-6 text-right align-middle font-semibold text-[#18794E]">
+                      +200 000
+                    </td>
+                  </tr>
+                  <tr className="transition-colors hover:bg-[#FAFBFC] [&:last-child>*]:border-b-0">
+                    <th
+                      scope="row"
+                      className="border-b border-[#F0F1F3] px-3 py-3.5 pl-6 text-left align-middle font-normal"
+                    >
+                      <div className="flex items-center gap-3">
+                        <div className="flex size-9 h-9 w-9 shrink-0 items-center justify-center rounded-full bg-accent text-[13px] font-semibold text-primary">
+                          GQ
+                        </div>
+                        <div>
+                          <div className="font-semibold">Gulnora Qodirova</div>
+                          <div className="text-[14px] text-muted-foreground">+998 91 345 76 12</div>
+                        </div>
+                      </div>
+                    </th>
+                    <td className="border-b border-[#F0F1F3] px-3 py-3.5 text-left align-middle">
+                      <span className="mr-1 inline-block size-2 shrink-0 rounded-full bg-primary" title="Gilam" />
+                    </td>
+                    <td className="border-b border-[#F0F1F3] px-3 py-3.5 text-left align-middle">3</td>
+                    <td className="border-b border-[#F0F1F3] px-3 py-3.5 text-left align-middle">16.12</td>
+                    <td className="border-b border-[#F0F1F3] px-3 py-3.5 pr-6 text-right align-middle font-semibold text-destructive">
+                      −60 000
+                    </td>
+                  </tr>
+                  <tr className="transition-colors hover:bg-[#FAFBFC] [&:last-child>*]:border-b-0">
+                    <th
+                      scope="row"
+                      className="border-b border-[#F0F1F3] px-3 py-3.5 pl-6 text-left align-middle font-normal"
+                    >
+                      <div className="flex items-center gap-3">
+                        <div className="flex size-9 h-9 w-9 shrink-0 items-center justify-center rounded-full bg-accent text-[13px] font-semibold text-primary">
+                          KY
+                        </div>
+                        <div>
+                          <div className="font-semibold">Kamola Yusupova</div>
+                          <div className="text-[14px] text-muted-foreground">+998 94 618 55 90</div>
+                        </div>
+                      </div>
+                    </th>
+                    <td className="border-b border-[#F0F1F3] px-3 py-3.5 text-left align-middle">
+                      <span
+                        className="mr-1 inline-block size-2 shrink-0 rounded-full bg-[#7C4DDB]"
+                        title="Ximchistka"
+                      />
+                    </td>
+                    <td className="border-b border-[#F0F1F3] px-3 py-3.5 text-left align-middle">12</td>
+                    <td className="border-b border-[#F0F1F3] px-3 py-3.5 text-left align-middle">15.12</td>
+                    <td className="border-b border-[#F0F1F3] px-3 py-3.5 pr-6 text-right align-middle text-[#9CA3AF]">
+                      0
+                    </td>
+                  </tr>
+                  <tr className="transition-colors hover:bg-[#FAFBFC] [&:last-child>*]:border-b-0">
+                    <th
+                      scope="row"
+                      className="border-b border-[#F0F1F3] px-3 py-3.5 pl-6 text-left align-middle font-normal"
+                    >
+                      <div className="flex items-center gap-3">
+                        <div className="flex size-9 h-9 w-9 shrink-0 items-center justify-center rounded-full bg-accent text-[13px] font-semibold text-primary">
+                          JE
+                        </div>
+                        <div>
+                          <div className="font-semibold">Javlon Ergashev</div>
+                          <div className="text-[14px] text-muted-foreground">+998 90 902 61 77</div>
+                        </div>
+                      </div>
+                    </th>
+                    <td className="border-b border-[#F0F1F3] px-3 py-3.5 text-left align-middle">
+                      <span
+                        className="mr-1 inline-block size-2 shrink-0 rounded-full bg-[#7C4DDB]"
+                        title="Ximchistka"
+                      />
+                      <span className="mr-1 inline-block size-2 shrink-0 rounded-full bg-[#2F6FE4]" title="Cleaning" />
+                    </td>
+                    <td className="border-b border-[#F0F1F3] px-3 py-3.5 text-left align-middle">5</td>
+                    <td className="border-b border-[#F0F1F3] px-3 py-3.5 text-left align-middle">14.12</td>
+                    <td className="border-b border-[#F0F1F3] px-3 py-3.5 pr-6 text-right align-middle text-[#9CA3AF]">
+                      0
+                    </td>
+                  </tr>
+                  <tr className="transition-colors hover:bg-[#FAFBFC] [&:last-child>*]:border-b-0">
+                    <th
+                      scope="row"
+                      className="border-b border-[#F0F1F3] px-3 py-3.5 pl-6 text-left align-middle font-normal"
+                    >
+                      <div className="flex items-center gap-3">
+                        <div className="flex size-9 h-9 w-9 shrink-0 items-center justify-center rounded-full bg-accent text-[13px] font-semibold text-primary">
+                          NI
+                        </div>
+                        <div>
+                          <div className="font-semibold">«Nur Invest» ofisi</div>
+                          <div className="text-[14px] text-muted-foreground">+998 71 200 44 10</div>
+                        </div>
+                      </div>
+                    </th>
+                    <td className="border-b border-[#F0F1F3] px-3 py-3.5 text-left align-middle">
+                      <span className="mr-1 inline-block size-2 shrink-0 rounded-full bg-[#2F6FE4]" title="Cleaning" />
+                    </td>
+                    <td className="border-b border-[#F0F1F3] px-3 py-3.5 text-left align-middle">8</td>
+                    <td className="border-b border-[#F0F1F3] px-3 py-3.5 text-left align-middle">14.12</td>
+                    <td className="border-b border-[#F0F1F3] px-3 py-3.5 pr-6 text-right align-middle text-[#9CA3AF]">
+                      0
+                    </td>
+                  </tr>
+                  <tr className="transition-colors hover:bg-[#FAFBFC] [&:last-child>*]:border-b-0">
+                    <th
+                      scope="row"
+                      className="border-b border-[#F0F1F3] px-3 py-3.5 pl-6 text-left align-middle font-normal"
+                    >
+                      <div className="flex items-center gap-3">
+                        <div className="flex size-9 h-9 w-9 shrink-0 items-center justify-center rounded-full bg-accent text-[13px] font-semibold text-primary">
+                          BN
+                        </div>
+                        <div>
+                          <div className="font-semibold">Bekzod Nurmatov</div>
+                          <div className="text-[14px] text-muted-foreground">+998 97 220 18 40</div>
+                        </div>
+                      </div>
+                    </th>
+                    <td className="border-b border-[#F0F1F3] px-3 py-3.5 text-left align-middle">
+                      <span className="mr-1 inline-block size-2 shrink-0 rounded-full bg-[#2F6FE4]" title="Cleaning" />
+                    </td>
+                    <td className="border-b border-[#F0F1F3] px-3 py-3.5 text-left align-middle">2</td>
+                    <td className="border-b border-[#F0F1F3] px-3 py-3.5 text-left align-middle">18.12</td>
+                    <td className="border-b border-[#F0F1F3] px-3 py-3.5 pr-6 text-right align-middle font-semibold text-destructive">
+                      −450 000
+                    </td>
+                  </tr>
+                </SelTbody>
+              </table>
+            </div>
+          </section>
+          <aside className="flex max-w-[400px] flex-[1_1_320px] flex-col gap-6">
+            <section className="flex flex-col gap-4 rounded-[18px] border bg-white p-6">
+              <div className="flex items-center gap-3.5">
+                <div className="flex size-9 h-14 w-14 shrink-0 items-center justify-center rounded-full bg-accent text-[13px] font-semibold text-primary">
+                  SA
+                </div>
+                <div className="flex flex-col gap-0.5">
+                  <span className="text-[20px] font-bold">Sardor Aliyev</span>
+                  <span className="text-[15px] text-muted-foreground">+998 99 870 02 33</span>
+                </div>
+              </div>
+              <div className="flex flex-wrap gap-2">
+                <StatusBadge tone="b-teal">Telegram ulangan</StatusBadge>
+                <StatusBadge tone="b-gray">2023-yildan</StatusBadge>
+              </div>
+              <span className="flex items-start gap-2 text-[15px]">
+                <span className="mt-[1px] text-muted-foreground">
+                  <svg
+                    width="18"
+                    height="18"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="1.7"
+                    aria-hidden="true"
+                  >
+                    <path d="M12 21s7-6.5 7-12a7 7 0 0 0-14 0c0 5.5 7 12 7 12z" />
+                    <circle cx="12" cy="9" r="2.5" />
+                  </svg>
+                </span>
+                Al-Farg'oniy ko'chasi, 24-uy
+              </span>
+              <div className="grid grid-cols-3 gap-2.5">
+                <div className="rounded-xl border px-3.5 py-3">
+                  <div className="text-[13px] font-medium text-muted-foreground">Soni</div>
+                  <div className="mt-[3px] text-[18px] font-medium">9</div>
+                </div>
+                <div className="rounded-xl border px-3.5 py-3">
+                  <div className="text-[13px] font-medium text-muted-foreground">Jami</div>
+                  <div className="mt-[3px] text-[18px] font-medium">2,3 mln</div>
+                </div>
+                <div className="rounded-xl border border-[#F5C2C2] bg-[#FEF6F6] px-3.5 py-3">
+                  <div className="text-[13px] font-medium text-destructive">Qarz</div>
+                  <div className="mt-[3px] text-[18px] font-medium text-destructive">190 000</div>
+                </div>
+              </div>
+              <Button type="button" size="lg" onClick={act('Qarz eslatmasi yuborish')}>
+                <svg
+                  width="18"
+                  height="18"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="2"
+                  aria-hidden="true"
+                >
+                  <path d="M21 3L3 10l7 3 3 7z" />
+                  <path d="M10 13l11-10" />
+                </svg>
+                Qarz eslatmasi yuborish
+              </Button>
+              <NewOrderButton variant="outline">
+                <svg
+                  width="18"
+                  height="18"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="2"
+                  aria-hidden="true"
+                >
+                  <path d="M12 5v14M5 12h14" />
+                </svg>
+                Yangi buyurtma
+              </NewOrderButton>
+            </section>
+            <section className="flex flex-col gap-1.5 rounded-[18px] border bg-white p-6">
+              <h2 className="text-[18px] font-semibold">So'nggi buyurtmalar</h2>
+              <div>
+                <div className="flex items-center justify-between gap-3 border-b border-[#F0F1F3] py-3 text-[15px] last:border-b-0">
+                  <span>
+                    <b className="font-semibold">#1046</b> · Gilam · 2 ta
+                  </span>
+                  <StatusBadge tone="b-blue">Yo'lda</StatusBadge>
+                </div>
+                <div className="flex items-center justify-between gap-3 border-b border-[#F0F1F3] py-3 text-[15px] last:border-b-0">
+                  <span>
+                    <b className="font-semibold">#1001</b> · Ximchistka · 3 ta
+                  </span>
+                  <StatusBadge tone="b-gray">Topshirildi</StatusBadge>
+                </div>
+                <div className="flex items-center justify-between gap-3 border-b border-[#F0F1F3] py-3 text-[15px] last:border-b-0">
+                  <span>
+                    <b className="font-semibold">#0954</b> · Gilam · 4 ta
+                  </span>
+                  <StatusBadge tone="b-gray">Topshirildi</StatusBadge>
+                </div>
+              </div>
+            </section>
+          </aside>
+        </div>
+      </main>
     </>
   )
 }

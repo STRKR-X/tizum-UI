@@ -6,7 +6,381 @@ export default function DashboardPage() {
   const act = useAct()
   return (
     <>
-<main style={{"flex":"999 1 600px","minWidth":"0","padding":"32px 40px 40px","boxSizing":"border-box","display":"flex","flexDirection":"column","gap":"24px"}}><header style={{"display":"flex","flexWrap":"wrap","alignItems":"flex-start","justifyContent":"space-between","gap":"16px"}}><div style={{"display":"flex","flexDirection":"column","gap":"8px"}}><h1 style={{"margin":"0","fontSize":"34px","fontWeight":"700","letterSpacing":"-0.01em"}}>Korxona boshqaruvi</h1><span className="muted" style={{"fontSize":"17px"}}>Shanba, 19-dekabr · 1-filial, Chilonzor</span></div><Seg items={[<>Bugun</>, <>Hafta</>, <>Oy</>]} defaultIndex={0} /></header><div style={{"display":"grid","gridTemplateColumns":"repeat(auto-fit, minmax(230px, 1fr))","gap":"20px"}}><div className="card kpi"><span className="lbl" style={{"fontSize":"14px"}}>Bugungi tushum</span><span className="v">4 850 000</span><span className="muted" style={{"fontSize":"14px","display":"flex","alignItems":"center","gap":"8px","flexWrap":"wrap"}}><StatusBadge tone="b-green">+12%</StatusBadge> kechagidan</span></div><div className="card kpi"><span className="lbl" style={{"fontSize":"14px"}}>Yangi buyurtmalar</span><span className="v">23</span><span className="muted" style={{"fontSize":"14px","display":"flex","alignItems":"center","gap":"8px","flexWrap":"wrap"}}>Gilam 12 · Ximchistka 8 · Cleaning 3</span></div><div className="card kpi"><span className="lbl" style={{"fontSize":"14px"}}>Tayyor, olib ketilmagan</span><span className="v">14</span><span className="muted" style={{"fontSize":"14px","display":"flex","alignItems":"center","gap":"8px","flexWrap":"wrap"}}><StatusBadge tone="b-amber">5 tasi 3 kundan ortiq</StatusBadge></span></div><div className="card kpi"><span className="lbl" style={{"fontSize":"14px"}}>Mijozlar qarzi</span><span className="v">3 120 000</span><span className="muted" style={{"fontSize":"14px","display":"flex","alignItems":"center","gap":"8px","flexWrap":"wrap"}}>37 ta mijozda</span></div></div><div style={{"display":"grid","gridTemplateColumns":"repeat(auto-fit, minmax(280px, 1fr))","gap":"20px"}}><div className="card" style={{"display":"flex","flexDirection":"column","gap":"14px"}}><div className="row"><span style={{"fontSize":"18px","fontWeight":"600"}}><span style={{"display":"inline-flex","alignItems":"center","gap":"8px"}}><span className="dot" style={{"background":"#0F7C8F"}} />Gilam</span></span><span className="muted" style={{"fontSize":"14px"}}>12 ta yangi</span></div><span style={{"fontSize":"24px","fontWeight":"700"}}>2 100 000 <span className="muted" style={{"fontSize":"15px","fontWeight":"500"}}>so'm</span></span><div className="bar"><i style={{"width":"43%","background":"#0F7C8F"}} /></div><div className="row muted" style={{"fontSize":"14px"}}><span>Jarayonda: <b style={{"color":"#111827","fontWeight":"600"}}>79</b></span><span>Tayyor: <b style={{"color":"#111827","fontWeight":"600"}}>9</b></span></div></div><div className="card" style={{"display":"flex","flexDirection":"column","gap":"14px"}}><div className="row"><span style={{"fontSize":"18px","fontWeight":"600"}}><span style={{"display":"inline-flex","alignItems":"center","gap":"8px"}}><span className="dot" style={{"background":"#7C4DDB"}} />Ximchistka</span></span><span className="muted" style={{"fontSize":"14px"}}>8 ta yangi</span></div><span style={{"fontSize":"24px","fontWeight":"700"}}>1 400 000 <span className="muted" style={{"fontSize":"15px","fontWeight":"500"}}>so'm</span></span><div className="bar"><i style={{"width":"29%","background":"#7C4DDB"}} /></div><div className="row muted" style={{"fontSize":"14px"}}><span>Jarayonda: <b style={{"color":"#111827","fontWeight":"600"}}>41</b></span><span>Tayyor: <b style={{"color":"#111827","fontWeight":"600"}}>5</b></span></div></div><div className="card" style={{"display":"flex","flexDirection":"column","gap":"14px"}}><div className="row"><span style={{"fontSize":"18px","fontWeight":"600"}}><span style={{"display":"inline-flex","alignItems":"center","gap":"8px"}}><span className="dot" style={{"background":"#2F6FE4"}} />Cleaning</span></span><span className="muted" style={{"fontSize":"14px"}}>3 ta yangi</span></div><span style={{"fontSize":"24px","fontWeight":"700"}}>1 350 000 <span className="muted" style={{"fontSize":"15px","fontWeight":"500"}}>so'm</span></span><div className="bar"><i style={{"width":"28%","background":"#2F6FE4"}} /></div><div className="row muted" style={{"fontSize":"14px"}}><span>Jarayonda: <b style={{"color":"#111827","fontWeight":"600"}}>4</b></span><span>Tayyor: <b style={{"color":"#111827","fontWeight":"600"}}>2</b></span></div></div></div><div style={{"display":"flex","flexWrap":"wrap","gap":"20px","alignItems":"flex-start"}}><section className="card" style={{"flex":"1 1 420px","minWidth":"0","display":"flex","flexDirection":"column","gap":"8px"}}><div className="row"><h2 className="h2">Diqqat talab qiladi · 5</h2><Link to="/buyurtmalar" style={{"fontSize":"15px"}}>Hammasi</Link></div><div className="list"><div><div style={{"display":"flex","gap":"12px","alignItems":"flex-start"}}><span className="dot" style={{"background":"#E53935","marginTop":"7px"}} /><div style={{"display":"flex","flexDirection":"column","gap":"2px"}}><span style={{"fontWeight":"500"}}>#1024 · Ko'ylak qayta tozalashga qaytdi</span><span className="muted" style={{"fontSize":"14px"}}>Ximchistka · sifat nazorati: dog' qolgan</span></div></div><Link to="/ximchistka" style={{"fontSize":"14px","whiteSpace":"nowrap"}}>Ochish</Link></div><div><div style={{"display":"flex","gap":"12px","alignItems":"flex-start"}}><span className="dot" style={{"background":"#E53935","marginTop":"7px"}} /><div style={{"display":"flex","flexDirection":"column","gap":"2px"}}><span style={{"fontWeight":"500"}}>Brigada 2 kechikmoqda · 25 daqiqa</span><span className="muted" style={{"fontSize":"14px"}}>Cleaning #2039 · Sergeli, 7-mavze</span></div></div><a style={{"fontSize":"14px","whiteSpace":"nowrap"}} href="#" onClick={act("Qo'ng'iroq")}>Qo'ng'iroq</a></div><div><div style={{"display":"flex","gap":"12px","alignItems":"flex-start"}}><span className="dot" style={{"background":"#F59E0B","marginTop":"7px"}} /><div style={{"display":"flex","flexDirection":"column","gap":"2px"}}><span style={{"fontWeight":"500"}}>#1028 · muddati bugun tugaydi</span><span className="muted" style={{"fontSize":"14px"}}>Gilam · hali quritishda</span></div></div><Link to="/ximchistka" style={{"fontSize":"14px","whiteSpace":"nowrap"}}>Ochish</Link></div><div><div style={{"display":"flex","gap":"12px","alignItems":"flex-start"}}><span className="dot" style={{"background":"#F59E0B","marginTop":"7px"}} /><div style={{"display":"flex","flexDirection":"column","gap":"2px"}}><span style={{"fontWeight":"500"}}>Rustam Aliyev · limit to'ldi</span><span className="muted" style={{"fontSize":"14px"}}>Yetkazish · olib kelish 10/10</span></div></div><Link to="/yetkazish" style={{"fontSize":"14px","whiteSpace":"nowrap"}}>Yetkazish</Link></div><div><div style={{"display":"flex","gap":"12px","alignItems":"flex-start"}}><span className="dot" style={{"background":"#F59E0B","marginTop":"7px"}} /><div style={{"display":"flex","flexDirection":"column","gap":"2px"}}><span style={{"fontWeight":"500"}}>4 mijozning qarzi 30 kundan oshdi</span><span className="muted" style={{"fontSize":"14px"}}>Jami 760 000 so'm</span></div></div><Link to="/sms" style={{"fontSize":"14px","whiteSpace":"nowrap"}}>Eslatma yuborish</Link></div></div></section><section className="card" style={{"flex":"1 1 420px","minWidth":"0","display":"flex","flexDirection":"column","gap":"18px"}}><div className="row"><h2 className="h2">Tsex holati · Gilam</h2><span className="muted" style={{"fontSize":"15px"}}>79 ta gilam</span></div><div style={{"display":"grid","gridTemplateColumns":"130px minmax(0, 1fr) 40px","alignItems":"center","gap":"14px","fontSize":"15px"}}><span>Qabul qilindi</span><div className="bar" style={{"height":"10px","borderRadius":"5px"}}><i style={{"width":"82%","background":"#0F7C8F"}} /></div><span style={{"textAlign":"right","fontWeight":"600"}}>18</span></div><div style={{"display":"grid","gridTemplateColumns":"130px minmax(0, 1fr) 40px","alignItems":"center","gap":"14px","fontSize":"15px"}}><span>O'lchandi</span><div className="bar" style={{"height":"10px","borderRadius":"5px"}}><i style={{"width":"41%","background":"#0F7C8F"}} /></div><span style={{"textAlign":"right","fontWeight":"600"}}>9</span></div><div style={{"display":"grid","gridTemplateColumns":"130px minmax(0, 1fr) 40px","alignItems":"center","gap":"14px","fontSize":"15px"}}><span>Yuvilmoqda</span><div className="bar" style={{"height":"10px","borderRadius":"5px"}}><i style={{"width":"64%","background":"#0F7C8F"}} /></div><span style={{"textAlign":"right","fontWeight":"600"}}>14</span></div><div style={{"display":"grid","gridTemplateColumns":"130px minmax(0, 1fr) 40px","alignItems":"center","gap":"14px","fontSize":"15px"}}><span>Quritilmoqda</span><div className="bar" style={{"height":"10px","borderRadius":"5px"}}><i style={{"width":"100%","background":"#F59E0B"}} /></div><span style={{"textAlign":"right","fontWeight":"600"}}>22</span></div><div style={{"display":"grid","gridTemplateColumns":"130px minmax(0, 1fr) 40px","alignItems":"center","gap":"14px","fontSize":"15px"}}><span>Qadoqlandi</span><div className="bar" style={{"height":"10px","borderRadius":"5px"}}><i style={{"width":"32%","background":"#0F7C8F"}} /></div><span style={{"textAlign":"right","fontWeight":"600"}}>7</span></div><div style={{"display":"grid","gridTemplateColumns":"130px minmax(0, 1fr) 40px","alignItems":"center","gap":"14px","fontSize":"15px"}}><span>Tayyor</span><div className="bar" style={{"height":"10px","borderRadius":"5px"}}><i style={{"width":"41%","background":"#18794E"}} /></div><span style={{"textAlign":"right","fontWeight":"600"}}>9</span></div><span className="muted" style={{"fontSize":"14px"}}>Quritish bosqichida navbat ko'p · o'rtacha 2,4 kun</span></section></div><section className="card" style={{"display":"flex","flexDirection":"column","gap":"8px","paddingBottom":"10px"}}><div className="row"><h2 className="h2">So'nggi to'lovlar</h2><Link to="/kassa" style={{"fontSize":"15px"}}>Kassaga o'tish</Link></div><div style={{"overflowX":"auto","margin":"0 -24px","padding":"0 12px"}}><table className="t" style={{"minWidth":"640px"}}><thead><tr><th scope="col" style={{"width":"10%"}}>Vaqt</th><th scope="col" style={{"width":"38%"}}>Buyurtma</th><th scope="col" style={{"width":"20%"}}>Yo'nalish</th><th scope="col" style={{"width":"14%"}}>Usul</th><th scope="col" className="r" style={{"width":"18%"}}>Summa</th></tr></thead><tbody><tr><td className="muted">14:52</td><th scope="row"><b style={{"fontWeight":"600"}}>#1051</b> · Lola Saidova</th><td><span style={{"display":"inline-flex","alignItems":"center","gap":"8px"}}><span className="dot" style={{"background":"#0F7C8F"}} />Gilam</span></td><td>Naqd</td><td className="r" style={{"fontWeight":"600"}}>+180 000</td></tr><tr><td className="muted">14:31</td><th scope="row"><b style={{"fontWeight":"600"}}>#1024</b> · Azizbek Karimov</th><td><span style={{"display":"inline-flex","alignItems":"center","gap":"8px"}}><span className="dot" style={{"background":"#7C4DDB"}} />Ximchistka</span></td><td>Karta</td><td className="r" style={{"fontWeight":"600"}}>+50 000</td></tr><tr><td className="muted">13:58</td><th scope="row"><b style={{"fontWeight":"600"}}>#2041</b> · Nodira Usmonova</th><td><span style={{"display":"inline-flex","alignItems":"center","gap":"8px"}}><span className="dot" style={{"background":"#2F6FE4"}} />Cleaning</span></td><td>Karta</td><td className="r" style={{"fontWeight":"600"}}>+880 000</td></tr><tr><td className="muted">13:12</td><th scope="row"><b style={{"fontWeight":"600"}}>#1046</b> · Sardor Aliyev</th><td><span style={{"display":"inline-flex","alignItems":"center","gap":"8px"}}><span className="dot" style={{"background":"#0F7C8F"}} />Gilam</span></td><td>Naqd</td><td className="r" style={{"fontWeight":"600"}}>+190 000</td></tr><tr><td className="muted">12:40</td><th scope="row"><b style={{"fontWeight":"600"}}>#1019</b> · Kamola Yusupova</th><td><span style={{"display":"inline-flex","alignItems":"center","gap":"8px"}}><span className="dot" style={{"background":"#7C4DDB"}} />Ximchistka</span></td><td>Naqd</td><td className="r" style={{"fontWeight":"600"}}>+65 000</td></tr></tbody></table></div></section></main>
+      <main className="flex min-w-0 flex-[999_1_600px] flex-col gap-6 px-10 pt-8 pb-10">
+        <header className="flex flex-wrap items-start justify-between gap-4">
+          <div className="flex flex-col gap-2">
+            <h1 className="text-[34px] font-bold tracking-[-0.01em]">Korxona boshqaruvi</h1>
+            <span className="text-[17px] text-muted-foreground">Shanba, 19-dekabr · 1-filial, Chilonzor</span>
+          </div>
+          <Seg items={[<>Bugun</>, <>Hafta</>, <>Oy</>]} defaultIndex={0} />
+        </header>
+        <div className="grid grid-cols-[repeat(auto-fit,minmax(230px,1fr))] gap-5">
+          <div className="flex flex-col gap-2 rounded-[18px] border bg-white p-6">
+            <span className="text-[14px] font-medium text-muted-foreground">Bugungi tushum</span>
+            <span className="text-[28px] font-bold tracking-[-0.01em]">4 850 000</span>
+            <span className="flex flex-wrap items-center gap-2 text-[14px] text-muted-foreground">
+              <StatusBadge tone="b-green">+12%</StatusBadge> kechagidan
+            </span>
+          </div>
+          <div className="flex flex-col gap-2 rounded-[18px] border bg-white p-6">
+            <span className="text-[14px] font-medium text-muted-foreground">Yangi buyurtmalar</span>
+            <span className="text-[28px] font-bold tracking-[-0.01em]">23</span>
+            <span className="flex flex-wrap items-center gap-2 text-[14px] text-muted-foreground">
+              Gilam 12 · Ximchistka 8 · Cleaning 3
+            </span>
+          </div>
+          <div className="flex flex-col gap-2 rounded-[18px] border bg-white p-6">
+            <span className="text-[14px] font-medium text-muted-foreground">Tayyor, olib ketilmagan</span>
+            <span className="text-[28px] font-bold tracking-[-0.01em]">14</span>
+            <span className="flex flex-wrap items-center gap-2 text-[14px] text-muted-foreground">
+              <StatusBadge tone="b-amber">5 tasi 3 kundan ortiq</StatusBadge>
+            </span>
+          </div>
+          <div className="flex flex-col gap-2 rounded-[18px] border bg-white p-6">
+            <span className="text-[14px] font-medium text-muted-foreground">Mijozlar qarzi</span>
+            <span className="text-[28px] font-bold tracking-[-0.01em]">3 120 000</span>
+            <span className="flex flex-wrap items-center gap-2 text-[14px] text-muted-foreground">37 ta mijozda</span>
+          </div>
+        </div>
+        <div className="grid grid-cols-[repeat(auto-fit,minmax(280px,1fr))] gap-5">
+          <div className="flex flex-col gap-3.5 rounded-[18px] border bg-white p-6">
+            <div className="flex items-center justify-between gap-3">
+              <span className="text-[18px] font-semibold">
+                <span className="inline-flex items-center gap-2">
+                  <span className="inline-block size-2 shrink-0 rounded-full bg-primary" />
+                  Gilam
+                </span>
+              </span>
+              <span className="text-[14px] text-muted-foreground">12 ta yangi</span>
+            </div>
+            <span className="text-[24px] font-bold">
+              2 100 000 <span className="text-[15px] font-medium text-muted-foreground">so'm</span>
+            </span>
+            <div className="h-1.5 overflow-hidden rounded-[3px] bg-[#EEF0F2]">
+              <i className="block h-full w-[43%] rounded-[3px] bg-primary" />
+            </div>
+            <div className="flex items-center justify-between gap-3 text-[14px] text-muted-foreground">
+              <span>
+                Jarayonda: <b className="font-semibold text-foreground">79</b>
+              </span>
+              <span>
+                Tayyor: <b className="font-semibold text-foreground">9</b>
+              </span>
+            </div>
+          </div>
+          <div className="flex flex-col gap-3.5 rounded-[18px] border bg-white p-6">
+            <div className="flex items-center justify-between gap-3">
+              <span className="text-[18px] font-semibold">
+                <span className="inline-flex items-center gap-2">
+                  <span className="inline-block size-2 shrink-0 rounded-full bg-[#7C4DDB]" />
+                  Ximchistka
+                </span>
+              </span>
+              <span className="text-[14px] text-muted-foreground">8 ta yangi</span>
+            </div>
+            <span className="text-[24px] font-bold">
+              1 400 000 <span className="text-[15px] font-medium text-muted-foreground">so'm</span>
+            </span>
+            <div className="h-1.5 overflow-hidden rounded-[3px] bg-[#EEF0F2]">
+              <i className="block h-full w-[29%] rounded-[3px] bg-[#7C4DDB]" />
+            </div>
+            <div className="flex items-center justify-between gap-3 text-[14px] text-muted-foreground">
+              <span>
+                Jarayonda: <b className="font-semibold text-foreground">41</b>
+              </span>
+              <span>
+                Tayyor: <b className="font-semibold text-foreground">5</b>
+              </span>
+            </div>
+          </div>
+          <div className="flex flex-col gap-3.5 rounded-[18px] border bg-white p-6">
+            <div className="flex items-center justify-between gap-3">
+              <span className="text-[18px] font-semibold">
+                <span className="inline-flex items-center gap-2">
+                  <span className="inline-block size-2 shrink-0 rounded-full bg-[#2F6FE4]" />
+                  Cleaning
+                </span>
+              </span>
+              <span className="text-[14px] text-muted-foreground">3 ta yangi</span>
+            </div>
+            <span className="text-[24px] font-bold">
+              1 350 000 <span className="text-[15px] font-medium text-muted-foreground">so'm</span>
+            </span>
+            <div className="h-1.5 overflow-hidden rounded-[3px] bg-[#EEF0F2]">
+              <i className="block h-full w-[28%] rounded-[3px] bg-[#2F6FE4]" />
+            </div>
+            <div className="flex items-center justify-between gap-3 text-[14px] text-muted-foreground">
+              <span>
+                Jarayonda: <b className="font-semibold text-foreground">4</b>
+              </span>
+              <span>
+                Tayyor: <b className="font-semibold text-foreground">2</b>
+              </span>
+            </div>
+          </div>
+        </div>
+        <div className="flex flex-wrap items-start gap-5">
+          <section className="flex min-w-0 flex-[1_1_420px] flex-col gap-2 rounded-[18px] border bg-white p-6">
+            <div className="flex items-center justify-between gap-3">
+              <h2 className="text-[20px] font-semibold">Diqqat talab qiladi · 5</h2>
+              <Link to="/buyurtmalar" className="text-[15px]">
+                Hammasi
+              </Link>
+            </div>
+            <div>
+              <div className="flex items-center justify-between gap-3 border-b border-[#F0F1F3] py-3 text-[15px] last:border-b-0">
+                <div className="flex items-start gap-3">
+                  <span className="mt-[7px] inline-block size-2 shrink-0 rounded-full bg-[#E53935]" />
+                  <div className="flex flex-col gap-0.5">
+                    <span className="font-medium">#1024 · Ko'ylak qayta tozalashga qaytdi</span>
+                    <span className="text-[14px] text-muted-foreground">Ximchistka · sifat nazorati: dog' qolgan</span>
+                  </div>
+                </div>
+                <Link to="/ximchistka" className="text-[14px] whitespace-nowrap">
+                  Ochish
+                </Link>
+              </div>
+              <div className="flex items-center justify-between gap-3 border-b border-[#F0F1F3] py-3 text-[15px] last:border-b-0">
+                <div className="flex items-start gap-3">
+                  <span className="mt-[7px] inline-block size-2 shrink-0 rounded-full bg-[#E53935]" />
+                  <div className="flex flex-col gap-0.5">
+                    <span className="font-medium">Brigada 2 kechikmoqda · 25 daqiqa</span>
+                    <span className="text-[14px] text-muted-foreground">Cleaning #2039 · Sergeli, 7-mavze</span>
+                  </div>
+                </div>
+                <a className="text-[14px] whitespace-nowrap" href="#" onClick={act("Qo'ng'iroq")}>
+                  Qo'ng'iroq
+                </a>
+              </div>
+              <div className="flex items-center justify-between gap-3 border-b border-[#F0F1F3] py-3 text-[15px] last:border-b-0">
+                <div className="flex items-start gap-3">
+                  <span className="mt-[7px] inline-block size-2 shrink-0 rounded-full bg-[#F59E0B]" />
+                  <div className="flex flex-col gap-0.5">
+                    <span className="font-medium">#1028 · muddati bugun tugaydi</span>
+                    <span className="text-[14px] text-muted-foreground">Gilam · hali quritishda</span>
+                  </div>
+                </div>
+                <Link to="/ximchistka" className="text-[14px] whitespace-nowrap">
+                  Ochish
+                </Link>
+              </div>
+              <div className="flex items-center justify-between gap-3 border-b border-[#F0F1F3] py-3 text-[15px] last:border-b-0">
+                <div className="flex items-start gap-3">
+                  <span className="mt-[7px] inline-block size-2 shrink-0 rounded-full bg-[#F59E0B]" />
+                  <div className="flex flex-col gap-0.5">
+                    <span className="font-medium">Rustam Aliyev · limit to'ldi</span>
+                    <span className="text-[14px] text-muted-foreground">Yetkazish · olib kelish 10/10</span>
+                  </div>
+                </div>
+                <Link to="/yetkazish" className="text-[14px] whitespace-nowrap">
+                  Yetkazish
+                </Link>
+              </div>
+              <div className="flex items-center justify-between gap-3 border-b border-[#F0F1F3] py-3 text-[15px] last:border-b-0">
+                <div className="flex items-start gap-3">
+                  <span className="mt-[7px] inline-block size-2 shrink-0 rounded-full bg-[#F59E0B]" />
+                  <div className="flex flex-col gap-0.5">
+                    <span className="font-medium">4 mijozning qarzi 30 kundan oshdi</span>
+                    <span className="text-[14px] text-muted-foreground">Jami 760 000 so'm</span>
+                  </div>
+                </div>
+                <Link to="/sms" className="text-[14px] whitespace-nowrap">
+                  Eslatma yuborish
+                </Link>
+              </div>
+            </div>
+          </section>
+          <section className="flex min-w-0 flex-[1_1_420px] flex-col gap-4.5 rounded-[18px] border bg-white p-6">
+            <div className="flex items-center justify-between gap-3">
+              <h2 className="text-[20px] font-semibold">Tsex holati · Gilam</h2>
+              <span className="text-[15px] text-muted-foreground">79 ta gilam</span>
+            </div>
+            <div className="grid grid-cols-[130px_minmax(0,1fr)_40px] items-center gap-3.5 text-[15px]">
+              <span>Qabul qilindi</span>
+              <div className="h-2.5 overflow-hidden rounded-[5px] bg-[#EEF0F2]">
+                <i className="block h-full w-[82%] rounded-[3px] bg-primary" />
+              </div>
+              <span className="text-right font-semibold">18</span>
+            </div>
+            <div className="grid grid-cols-[130px_minmax(0,1fr)_40px] items-center gap-3.5 text-[15px]">
+              <span>O'lchandi</span>
+              <div className="h-2.5 overflow-hidden rounded-[5px] bg-[#EEF0F2]">
+                <i className="block h-full w-[41%] rounded-[3px] bg-primary" />
+              </div>
+              <span className="text-right font-semibold">9</span>
+            </div>
+            <div className="grid grid-cols-[130px_minmax(0,1fr)_40px] items-center gap-3.5 text-[15px]">
+              <span>Yuvilmoqda</span>
+              <div className="h-2.5 overflow-hidden rounded-[5px] bg-[#EEF0F2]">
+                <i className="block h-full w-[64%] rounded-[3px] bg-primary" />
+              </div>
+              <span className="text-right font-semibold">14</span>
+            </div>
+            <div className="grid grid-cols-[130px_minmax(0,1fr)_40px] items-center gap-3.5 text-[15px]">
+              <span>Quritilmoqda</span>
+              <div className="h-2.5 overflow-hidden rounded-[5px] bg-[#EEF0F2]">
+                <i className="block h-full w-full rounded-[3px] bg-[#F59E0B]" />
+              </div>
+              <span className="text-right font-semibold">22</span>
+            </div>
+            <div className="grid grid-cols-[130px_minmax(0,1fr)_40px] items-center gap-3.5 text-[15px]">
+              <span>Qadoqlandi</span>
+              <div className="h-2.5 overflow-hidden rounded-[5px] bg-[#EEF0F2]">
+                <i className="block h-full w-[32%] rounded-[3px] bg-primary" />
+              </div>
+              <span className="text-right font-semibold">7</span>
+            </div>
+            <div className="grid grid-cols-[130px_minmax(0,1fr)_40px] items-center gap-3.5 text-[15px]">
+              <span>Tayyor</span>
+              <div className="h-2.5 overflow-hidden rounded-[5px] bg-[#EEF0F2]">
+                <i className="block h-full w-[41%] rounded-[3px] bg-[#18794E]" />
+              </div>
+              <span className="text-right font-semibold">9</span>
+            </div>
+            <span className="text-[14px] text-muted-foreground">
+              Quritish bosqichida navbat ko'p · o'rtacha 2,4 kun
+            </span>
+          </section>
+        </div>
+        <section className="flex flex-col gap-2 rounded-[18px] border bg-white p-6 pb-2.5">
+          <div className="flex items-center justify-between gap-3">
+            <h2 className="text-[20px] font-semibold">So'nggi to'lovlar</h2>
+            <Link to="/kassa" className="text-[15px]">
+              Kassaga o'tish
+            </Link>
+          </div>
+          <div className="-mx-6 my-0 overflow-x-auto px-3 py-0">
+            <table className="w-full min-w-[640px] border-separate border-spacing-0 overflow-clip text-[15px]">
+              <thead>
+                <tr>
+                  <th
+                    scope="col"
+                    className="w-[10%] border-b border-[#F0F1F3] px-3 py-3.5 text-left align-middle text-[13px] font-medium text-muted-foreground"
+                  >
+                    Vaqt
+                  </th>
+                  <th
+                    scope="col"
+                    className="w-[38%] border-b border-[#F0F1F3] px-3 py-3.5 text-left align-middle text-[13px] font-medium text-muted-foreground"
+                  >
+                    Buyurtma
+                  </th>
+                  <th
+                    scope="col"
+                    className="w-[20%] border-b border-[#F0F1F3] px-3 py-3.5 text-left align-middle text-[13px] font-medium text-muted-foreground"
+                  >
+                    Yo'nalish
+                  </th>
+                  <th
+                    scope="col"
+                    className="w-[14%] border-b border-[#F0F1F3] px-3 py-3.5 text-left align-middle text-[13px] font-medium text-muted-foreground"
+                  >
+                    Usul
+                  </th>
+                  <th
+                    scope="col"
+                    className="w-[18%] border-b border-[#F0F1F3] px-3 py-3.5 text-right align-middle text-[13px] font-medium text-muted-foreground"
+                  >
+                    Summa
+                  </th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr className="transition-colors hover:bg-[#FAFBFC] [&:last-child>*]:border-b-0">
+                  <td className="border-b border-[#F0F1F3] px-3 py-3.5 text-left align-middle text-muted-foreground">
+                    14:52
+                  </td>
+                  <th className="border-b border-[#F0F1F3] px-3 py-3.5 text-left align-middle font-normal" scope="row">
+                    <b className="font-semibold">#1051</b> · Lola Saidova
+                  </th>
+                  <td className="border-b border-[#F0F1F3] px-3 py-3.5 text-left align-middle">
+                    <span className="inline-flex items-center gap-2">
+                      <span className="inline-block size-2 shrink-0 rounded-full bg-primary" />
+                      Gilam
+                    </span>
+                  </td>
+                  <td className="border-b border-[#F0F1F3] px-3 py-3.5 text-left align-middle">Naqd</td>
+                  <td className="border-b border-[#F0F1F3] px-3 py-3.5 text-right align-middle font-semibold">
+                    +180 000
+                  </td>
+                </tr>
+                <tr className="transition-colors hover:bg-[#FAFBFC] [&:last-child>*]:border-b-0">
+                  <td className="border-b border-[#F0F1F3] px-3 py-3.5 text-left align-middle text-muted-foreground">
+                    14:31
+                  </td>
+                  <th className="border-b border-[#F0F1F3] px-3 py-3.5 text-left align-middle font-normal" scope="row">
+                    <b className="font-semibold">#1024</b> · Azizbek Karimov
+                  </th>
+                  <td className="border-b border-[#F0F1F3] px-3 py-3.5 text-left align-middle">
+                    <span className="inline-flex items-center gap-2">
+                      <span className="inline-block size-2 shrink-0 rounded-full bg-[#7C4DDB]" />
+                      Ximchistka
+                    </span>
+                  </td>
+                  <td className="border-b border-[#F0F1F3] px-3 py-3.5 text-left align-middle">Karta</td>
+                  <td className="border-b border-[#F0F1F3] px-3 py-3.5 text-right align-middle font-semibold">
+                    +50 000
+                  </td>
+                </tr>
+                <tr className="transition-colors hover:bg-[#FAFBFC] [&:last-child>*]:border-b-0">
+                  <td className="border-b border-[#F0F1F3] px-3 py-3.5 text-left align-middle text-muted-foreground">
+                    13:58
+                  </td>
+                  <th className="border-b border-[#F0F1F3] px-3 py-3.5 text-left align-middle font-normal" scope="row">
+                    <b className="font-semibold">#2041</b> · Nodira Usmonova
+                  </th>
+                  <td className="border-b border-[#F0F1F3] px-3 py-3.5 text-left align-middle">
+                    <span className="inline-flex items-center gap-2">
+                      <span className="inline-block size-2 shrink-0 rounded-full bg-[#2F6FE4]" />
+                      Cleaning
+                    </span>
+                  </td>
+                  <td className="border-b border-[#F0F1F3] px-3 py-3.5 text-left align-middle">Karta</td>
+                  <td className="border-b border-[#F0F1F3] px-3 py-3.5 text-right align-middle font-semibold">
+                    +880 000
+                  </td>
+                </tr>
+                <tr className="transition-colors hover:bg-[#FAFBFC] [&:last-child>*]:border-b-0">
+                  <td className="border-b border-[#F0F1F3] px-3 py-3.5 text-left align-middle text-muted-foreground">
+                    13:12
+                  </td>
+                  <th className="border-b border-[#F0F1F3] px-3 py-3.5 text-left align-middle font-normal" scope="row">
+                    <b className="font-semibold">#1046</b> · Sardor Aliyev
+                  </th>
+                  <td className="border-b border-[#F0F1F3] px-3 py-3.5 text-left align-middle">
+                    <span className="inline-flex items-center gap-2">
+                      <span className="inline-block size-2 shrink-0 rounded-full bg-primary" />
+                      Gilam
+                    </span>
+                  </td>
+                  <td className="border-b border-[#F0F1F3] px-3 py-3.5 text-left align-middle">Naqd</td>
+                  <td className="border-b border-[#F0F1F3] px-3 py-3.5 text-right align-middle font-semibold">
+                    +190 000
+                  </td>
+                </tr>
+                <tr className="transition-colors hover:bg-[#FAFBFC] [&:last-child>*]:border-b-0">
+                  <td className="border-b border-[#F0F1F3] px-3 py-3.5 text-left align-middle text-muted-foreground">
+                    12:40
+                  </td>
+                  <th className="border-b border-[#F0F1F3] px-3 py-3.5 text-left align-middle font-normal" scope="row">
+                    <b className="font-semibold">#1019</b> · Kamola Yusupova
+                  </th>
+                  <td className="border-b border-[#F0F1F3] px-3 py-3.5 text-left align-middle">
+                    <span className="inline-flex items-center gap-2">
+                      <span className="inline-block size-2 shrink-0 rounded-full bg-[#7C4DDB]" />
+                      Ximchistka
+                    </span>
+                  </td>
+                  <td className="border-b border-[#F0F1F3] px-3 py-3.5 text-left align-middle">Naqd</td>
+                  <td className="border-b border-[#F0F1F3] px-3 py-3.5 text-right align-middle font-semibold">
+                    +65 000
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </main>
     </>
   )
 }

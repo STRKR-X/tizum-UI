@@ -6,7 +6,252 @@ export default function SmsPage() {
   const act = useAct()
   return (
     <>
-<main style={{"flex":"999 1 600px","minWidth":"0","padding":"32px 40px 40px","boxSizing":"border-box","display":"flex","flexDirection":"column","gap":"24px"}}><header style={{"display":"flex","flexWrap":"wrap","alignItems":"flex-start","justifyContent":"space-between","gap":"16px"}}><div style={{"display":"flex","flexDirection":"column","gap":"8px"}}><h1 style={{"margin":"0","fontSize":"34px","fontWeight":"700","letterSpacing":"-0.01em"}}>SMS va Telegram</h1><span className="muted" style={{"fontSize":"17px"}}>Avtomatik xabarlar · balans: 4 820 SMS</span></div><Button type="button" variant="outline" size="lg" onClick={act("Balansni to'ldirish")}><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true"><path d="M12 5v14M5 12h14" /></svg>Balansni to'ldirish</Button></header><div style={{"display":"flex","flexWrap":"wrap","gap":"24px","alignItems":"flex-start"}}><div style={{"flex":"999 1 560px","minWidth":"0","display":"flex","flexDirection":"column","gap":"20px"}}><section className="card" style={{"display":"flex","flexDirection":"column","gap":"14px","padding":"20px"}}><div className="row" style={{"flexWrap":"wrap"}}><div style={{"display":"flex","flexDirection":"column","gap":"4px"}}><span style={{"fontWeight":"600","fontSize":"17px"}}>Qabul qilindi</span><span className="muted" style={{"fontSize":"14px"}}>Buyurtma saqlanganda</span></div><div style={{"display":"flex","gap":"18px","fontSize":"15px"}}><span style={{"display":"flex","alignItems":"center","gap":"8px"}}>SMS <Switch defaultOn label="Qabul qilindi SMS" /></span><span style={{"display":"flex","alignItems":"center","gap":"8px"}}>Telegram <Switch defaultOn label="Qabul qilindi Telegram" /></span></div></div><div style={{"background":"#F7F8FA","borderRadius":"12px","padding":"14px 16px","fontSize":"15px","lineHeight":"1.55"}}>Hurmatli <span style={{"color":"#0F7C8F","fontWeight":"500"}}>{'{'}mijoz{'}'}</span>, buyurtmangiz №<span style={{"color":"#0F7C8F","fontWeight":"500"}}>{'{'}raqam{'}'}</span> qabul qilindi. <span style={{"color":"#0F7C8F","fontWeight":"500"}}>{'{'}soni{'}'}</span> ta buyum, <span style={{"color":"#0F7C8F","fontWeight":"500"}}>{'{'}summa{'}'}</span> so'm. Tayyor bo'ladi: <span style={{"color":"#0F7C8F","fontWeight":"500"}}>{'{'}sana{'}'}</span>. Holatni kuzatish: <span style={{"color":"#0F7C8F","fontWeight":"500"}}>{'{'}havola{'}'}</span></div></section><section className="card" style={{"display":"flex","flexDirection":"column","gap":"14px","padding":"20px"}}><div className="row" style={{"flexWrap":"wrap"}}><div style={{"display":"flex","flexDirection":"column","gap":"4px"}}><span style={{"fontWeight":"600","fontSize":"17px"}}>Buyurtma tayyor</span><span className="muted" style={{"fontSize":"14px"}}>Holat «Tayyor» bo'lganda</span></div><div style={{"display":"flex","gap":"18px","fontSize":"15px"}}><span style={{"display":"flex","alignItems":"center","gap":"8px"}}>SMS <Switch defaultOn label="Buyurtma tayyor SMS" /></span><span style={{"display":"flex","alignItems":"center","gap":"8px"}}>Telegram <Switch defaultOn label="Buyurtma tayyor Telegram" /></span></div></div><div style={{"background":"#F7F8FA","borderRadius":"12px","padding":"14px 16px","fontSize":"15px","lineHeight":"1.55"}}><span style={{"color":"#0F7C8F","fontWeight":"500"}}>{'{'}mijoz{'}'}</span>, №<span style={{"color":"#0F7C8F","fontWeight":"500"}}>{'{'}raqam{'}'}</span> buyurtmangiz tayyor. Qoldiq: <span style={{"color":"#0F7C8F","fontWeight":"500"}}>{'{'}qoldiq{'}'}</span> so'm. Yetkazib berish uchun javob yozing yoki <span style={{"color":"#0F7C8F","fontWeight":"500"}}>{'{'}telefon{'}'}</span> ga qo'ng'iroq qiling.</div></section><section className="card" style={{"display":"flex","flexDirection":"column","gap":"14px","padding":"20px"}}><div className="row" style={{"flexWrap":"wrap"}}><div style={{"display":"flex","flexDirection":"column","gap":"4px"}}><span style={{"fontWeight":"600","fontSize":"17px"}}>Qarz eslatmasi</span><span className="muted" style={{"fontSize":"14px"}}>Har 7 kunda, qarz bo'lsa</span></div><div style={{"display":"flex","gap":"18px","fontSize":"15px"}}><span style={{"display":"flex","alignItems":"center","gap":"8px"}}>SMS <Switch defaultOn label="Qarz eslatmasi SMS" /></span><span style={{"display":"flex","alignItems":"center","gap":"8px"}}>Telegram <Switch label="Qarz eslatmasi Telegram" /></span></div></div><div style={{"background":"#F7F8FA","borderRadius":"12px","padding":"14px 16px","fontSize":"15px","lineHeight":"1.55"}}><span style={{"color":"#0F7C8F","fontWeight":"500"}}>{'{'}mijoz{'}'}</span>, sizda <span style={{"color":"#0F7C8F","fontWeight":"500"}}>{'{'}qarz{'}'}</span> so'm to'lanmagan qoldiq bor (№<span style={{"color":"#0F7C8F","fontWeight":"500"}}>{'{'}raqam{'}'}</span>). To'lov: naqd, karta yoki <span style={{"color":"#0F7C8F","fontWeight":"500"}}>{'{'}havola{'}'}</span>.</div></section><section className="card" style={{"display":"flex","flexDirection":"column","gap":"14px","padding":"20px"}}><div className="row" style={{"flexWrap":"wrap"}}><div style={{"display":"flex","flexDirection":"column","gap":"4px"}}><span style={{"fontWeight":"600","fontSize":"17px"}}>Brigada yo'lda</span><span className="muted" style={{"fontSize":"14px"}}>Cleaning · brigada yo'lga chiqqanda</span></div><div style={{"display":"flex","gap":"18px","fontSize":"15px"}}><span style={{"display":"flex","alignItems":"center","gap":"8px"}}>SMS <Switch defaultOn label="Brigada yo'lda SMS" /></span><span style={{"display":"flex","alignItems":"center","gap":"8px"}}>Telegram <Switch defaultOn label="Brigada yo'lda Telegram" /></span></div></div><div style={{"background":"#F7F8FA","borderRadius":"12px","padding":"14px 16px","fontSize":"15px","lineHeight":"1.55"}}><span style={{"color":"#0F7C8F","fontWeight":"500"}}>{'{'}mijoz{'}'}</span>, <span style={{"color":"#0F7C8F","fontWeight":"500"}}>{'{'}brigada{'}'}</span> sizga yo'lga chiqdi. Taxminiy yetib kelish: <span style={{"color":"#0F7C8F","fontWeight":"500"}}>{'{'}vaqt{'}'}</span>.</div></section></div><aside className="card" style={{"flex":"1 1 320px","maxWidth":"400px","display":"flex","flexDirection":"column","gap":"6px"}}><div className="row"><h2 className="h2" style={{"fontSize":"18px"}}>So'nggi xabarlar</h2><a style={{"fontSize":"15px"}} href="#" onClick={act("Hammasi")}>Hammasi</a></div><div className="list"><div style={{"flexDirection":"column","alignItems":"stretch","gap":"4px"}}><div className="row"><span style={{"fontWeight":"500"}}>Qabul qilindi</span><span className="muted" style={{"fontSize":"14px"}}>14:53 · SMS</span></div><div className="row"><span className="muted" style={{"fontSize":"14px"}}>+998 93 *** 20 08</span><StatusBadge tone="b-green">Yetkazildi</StatusBadge></div></div><div style={{"flexDirection":"column","alignItems":"stretch","gap":"4px"}}><div className="row"><span style={{"fontWeight":"500"}}>Qabul qilindi</span><span className="muted" style={{"fontSize":"14px"}}>14:32 · Telegram</span></div><div className="row"><span className="muted" style={{"fontSize":"14px"}}>+998 90 *** 45 67</span><StatusBadge tone="b-green">O'qildi</StatusBadge></div></div><div style={{"flexDirection":"column","alignItems":"stretch","gap":"4px"}}><div className="row"><span style={{"fontWeight":"500"}}>Buyurtma tayyor</span><span className="muted" style={{"fontSize":"14px"}}>14:10 · SMS</span></div><div className="row"><span className="muted" style={{"fontSize":"14px"}}>+998 91 *** 76 12</span><StatusBadge tone="b-green">Yetkazildi</StatusBadge></div></div><div style={{"flexDirection":"column","alignItems":"stretch","gap":"4px"}}><div className="row"><span style={{"fontWeight":"500"}}>Brigada yo'lda</span><span className="muted" style={{"fontSize":"14px"}}>13:40 · SMS</span></div><div className="row"><span className="muted" style={{"fontSize":"14px"}}>+998 90 *** 31 14</span><StatusBadge tone="b-green">Yetkazildi</StatusBadge></div></div><div style={{"flexDirection":"column","alignItems":"stretch","gap":"4px"}}><div className="row"><span style={{"fontWeight":"500"}}>Qarz eslatmasi</span><span className="muted" style={{"fontSize":"14px"}}>12:00 · SMS</span></div><div className="row"><span className="muted" style={{"fontSize":"14px"}}>+998 99 *** 02 33</span><StatusBadge tone="b-red">Xato · raqam o'chiq</StatusBadge></div></div><div style={{"flexDirection":"column","alignItems":"stretch","gap":"4px"}}><div className="row"><span style={{"fontWeight":"500"}}>Buyurtma tayyor</span><span className="muted" style={{"fontSize":"14px"}}>11:15 · Telegram</span></div><div className="row"><span className="muted" style={{"fontSize":"14px"}}>+998 94 *** 55 90</span><StatusBadge tone="b-green">O'qildi</StatusBadge></div></div><div style={{"flexDirection":"column","alignItems":"stretch","gap":"4px"}}><div className="row"><span style={{"fontWeight":"500"}}>Qarz eslatmasi</span><span className="muted" style={{"fontSize":"14px"}}>10:02 · SMS</span></div><div className="row"><span className="muted" style={{"fontSize":"14px"}}>+998 97 *** 18 40</span><StatusBadge tone="b-green">Yetkazildi</StatusBadge></div></div></div></aside></div></main>
+      <main className="flex min-w-0 flex-[999_1_600px] flex-col gap-6 px-10 pt-8 pb-10">
+        <header className="flex flex-wrap items-start justify-between gap-4">
+          <div className="flex flex-col gap-2">
+            <h1 className="text-[34px] font-bold tracking-[-0.01em]">SMS va Telegram</h1>
+            <span className="text-[17px] text-muted-foreground">Avtomatik xabarlar · balans: 4 820 SMS</span>
+          </div>
+          <Button type="button" variant="outline" size="lg" onClick={act("Balansni to'ldirish")}>
+            <svg
+              width="18"
+              height="18"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="1.8"
+              aria-hidden="true"
+            >
+              <path d="M12 5v14M5 12h14" />
+            </svg>
+            Balansni to'ldirish
+          </Button>
+        </header>
+        <div className="flex flex-wrap items-start gap-6">
+          <div className="flex min-w-0 flex-[999_1_560px] flex-col gap-5">
+            <section className="flex flex-col gap-3.5 rounded-[18px] border bg-white p-5">
+              <div className="flex flex-wrap items-center justify-between gap-3">
+                <div className="flex flex-col gap-1">
+                  <span className="text-[17px] font-semibold">Qabul qilindi</span>
+                  <span className="text-[14px] text-muted-foreground">Buyurtma saqlanganda</span>
+                </div>
+                <div className="flex gap-4.5 text-[15px]">
+                  <span className="flex items-center gap-2">
+                    SMS <Switch defaultOn label="Qabul qilindi SMS" />
+                  </span>
+                  <span className="flex items-center gap-2">
+                    Telegram <Switch defaultOn label="Qabul qilindi Telegram" />
+                  </span>
+                </div>
+              </div>
+              <div className="rounded-[12px] bg-[#F7F8FA] px-4 py-3.5 text-[15px] leading-[1.55]">
+                Hurmatli{' '}
+                <span className="font-medium text-primary">
+                  {'{'}mijoz{'}'}
+                </span>
+                , buyurtmangiz №
+                <span className="font-medium text-primary">
+                  {'{'}raqam{'}'}
+                </span>{' '}
+                qabul qilindi.{' '}
+                <span className="font-medium text-primary">
+                  {'{'}soni{'}'}
+                </span>{' '}
+                ta buyum,{' '}
+                <span className="font-medium text-primary">
+                  {'{'}summa{'}'}
+                </span>{' '}
+                so'm. Tayyor bo'ladi:{' '}
+                <span className="font-medium text-primary">
+                  {'{'}sana{'}'}
+                </span>
+                . Holatni kuzatish:{' '}
+                <span className="font-medium text-primary">
+                  {'{'}havola{'}'}
+                </span>
+              </div>
+            </section>
+            <section className="flex flex-col gap-3.5 rounded-[18px] border bg-white p-5">
+              <div className="flex flex-wrap items-center justify-between gap-3">
+                <div className="flex flex-col gap-1">
+                  <span className="text-[17px] font-semibold">Buyurtma tayyor</span>
+                  <span className="text-[14px] text-muted-foreground">Holat «Tayyor» bo'lganda</span>
+                </div>
+                <div className="flex gap-4.5 text-[15px]">
+                  <span className="flex items-center gap-2">
+                    SMS <Switch defaultOn label="Buyurtma tayyor SMS" />
+                  </span>
+                  <span className="flex items-center gap-2">
+                    Telegram <Switch defaultOn label="Buyurtma tayyor Telegram" />
+                  </span>
+                </div>
+              </div>
+              <div className="rounded-[12px] bg-[#F7F8FA] px-4 py-3.5 text-[15px] leading-[1.55]">
+                <span className="font-medium text-primary">
+                  {'{'}mijoz{'}'}
+                </span>
+                , №
+                <span className="font-medium text-primary">
+                  {'{'}raqam{'}'}
+                </span>{' '}
+                buyurtmangiz tayyor. Qoldiq:{' '}
+                <span className="font-medium text-primary">
+                  {'{'}qoldiq{'}'}
+                </span>{' '}
+                so'm. Yetkazib berish uchun javob yozing yoki{' '}
+                <span className="font-medium text-primary">
+                  {'{'}telefon{'}'}
+                </span>{' '}
+                ga qo'ng'iroq qiling.
+              </div>
+            </section>
+            <section className="flex flex-col gap-3.5 rounded-[18px] border bg-white p-5">
+              <div className="flex flex-wrap items-center justify-between gap-3">
+                <div className="flex flex-col gap-1">
+                  <span className="text-[17px] font-semibold">Qarz eslatmasi</span>
+                  <span className="text-[14px] text-muted-foreground">Har 7 kunda, qarz bo'lsa</span>
+                </div>
+                <div className="flex gap-4.5 text-[15px]">
+                  <span className="flex items-center gap-2">
+                    SMS <Switch defaultOn label="Qarz eslatmasi SMS" />
+                  </span>
+                  <span className="flex items-center gap-2">
+                    Telegram <Switch label="Qarz eslatmasi Telegram" />
+                  </span>
+                </div>
+              </div>
+              <div className="rounded-[12px] bg-[#F7F8FA] px-4 py-3.5 text-[15px] leading-[1.55]">
+                <span className="font-medium text-primary">
+                  {'{'}mijoz{'}'}
+                </span>
+                , sizda{' '}
+                <span className="font-medium text-primary">
+                  {'{'}qarz{'}'}
+                </span>{' '}
+                so'm to'lanmagan qoldiq bor (№
+                <span className="font-medium text-primary">
+                  {'{'}raqam{'}'}
+                </span>
+                ). To'lov: naqd, karta yoki{' '}
+                <span className="font-medium text-primary">
+                  {'{'}havola{'}'}
+                </span>
+                .
+              </div>
+            </section>
+            <section className="flex flex-col gap-3.5 rounded-[18px] border bg-white p-5">
+              <div className="flex flex-wrap items-center justify-between gap-3">
+                <div className="flex flex-col gap-1">
+                  <span className="text-[17px] font-semibold">Brigada yo'lda</span>
+                  <span className="text-[14px] text-muted-foreground">Cleaning · brigada yo'lga chiqqanda</span>
+                </div>
+                <div className="flex gap-4.5 text-[15px]">
+                  <span className="flex items-center gap-2">
+                    SMS <Switch defaultOn label="Brigada yo'lda SMS" />
+                  </span>
+                  <span className="flex items-center gap-2">
+                    Telegram <Switch defaultOn label="Brigada yo'lda Telegram" />
+                  </span>
+                </div>
+              </div>
+              <div className="rounded-[12px] bg-[#F7F8FA] px-4 py-3.5 text-[15px] leading-[1.55]">
+                <span className="font-medium text-primary">
+                  {'{'}mijoz{'}'}
+                </span>
+                ,{' '}
+                <span className="font-medium text-primary">
+                  {'{'}brigada{'}'}
+                </span>{' '}
+                sizga yo'lga chiqdi. Taxminiy yetib kelish:{' '}
+                <span className="font-medium text-primary">
+                  {'{'}vaqt{'}'}
+                </span>
+                .
+              </div>
+            </section>
+          </div>
+          <aside className="flex max-w-[400px] flex-[1_1_320px] flex-col gap-1.5 rounded-[18px] border bg-white p-6">
+            <div className="flex items-center justify-between gap-3">
+              <h2 className="text-[18px] font-semibold">So'nggi xabarlar</h2>
+              <a className="text-[15px]" href="#" onClick={act('Hammasi')}>
+                Hammasi
+              </a>
+            </div>
+            <div>
+              <div className="flex flex-col items-stretch justify-between gap-1 border-b border-[#F0F1F3] py-3 text-[15px] last:border-b-0">
+                <div className="flex items-center justify-between gap-3">
+                  <span className="font-medium">Qabul qilindi</span>
+                  <span className="text-[14px] text-muted-foreground">14:53 · SMS</span>
+                </div>
+                <div className="flex items-center justify-between gap-3">
+                  <span className="text-[14px] text-muted-foreground">+998 93 *** 20 08</span>
+                  <StatusBadge tone="b-green">Yetkazildi</StatusBadge>
+                </div>
+              </div>
+              <div className="flex flex-col items-stretch justify-between gap-1 border-b border-[#F0F1F3] py-3 text-[15px] last:border-b-0">
+                <div className="flex items-center justify-between gap-3">
+                  <span className="font-medium">Qabul qilindi</span>
+                  <span className="text-[14px] text-muted-foreground">14:32 · Telegram</span>
+                </div>
+                <div className="flex items-center justify-between gap-3">
+                  <span className="text-[14px] text-muted-foreground">+998 90 *** 45 67</span>
+                  <StatusBadge tone="b-green">O'qildi</StatusBadge>
+                </div>
+              </div>
+              <div className="flex flex-col items-stretch justify-between gap-1 border-b border-[#F0F1F3] py-3 text-[15px] last:border-b-0">
+                <div className="flex items-center justify-between gap-3">
+                  <span className="font-medium">Buyurtma tayyor</span>
+                  <span className="text-[14px] text-muted-foreground">14:10 · SMS</span>
+                </div>
+                <div className="flex items-center justify-between gap-3">
+                  <span className="text-[14px] text-muted-foreground">+998 91 *** 76 12</span>
+                  <StatusBadge tone="b-green">Yetkazildi</StatusBadge>
+                </div>
+              </div>
+              <div className="flex flex-col items-stretch justify-between gap-1 border-b border-[#F0F1F3] py-3 text-[15px] last:border-b-0">
+                <div className="flex items-center justify-between gap-3">
+                  <span className="font-medium">Brigada yo'lda</span>
+                  <span className="text-[14px] text-muted-foreground">13:40 · SMS</span>
+                </div>
+                <div className="flex items-center justify-between gap-3">
+                  <span className="text-[14px] text-muted-foreground">+998 90 *** 31 14</span>
+                  <StatusBadge tone="b-green">Yetkazildi</StatusBadge>
+                </div>
+              </div>
+              <div className="flex flex-col items-stretch justify-between gap-1 border-b border-[#F0F1F3] py-3 text-[15px] last:border-b-0">
+                <div className="flex items-center justify-between gap-3">
+                  <span className="font-medium">Qarz eslatmasi</span>
+                  <span className="text-[14px] text-muted-foreground">12:00 · SMS</span>
+                </div>
+                <div className="flex items-center justify-between gap-3">
+                  <span className="text-[14px] text-muted-foreground">+998 99 *** 02 33</span>
+                  <StatusBadge tone="b-red">Xato · raqam o'chiq</StatusBadge>
+                </div>
+              </div>
+              <div className="flex flex-col items-stretch justify-between gap-1 border-b border-[#F0F1F3] py-3 text-[15px] last:border-b-0">
+                <div className="flex items-center justify-between gap-3">
+                  <span className="font-medium">Buyurtma tayyor</span>
+                  <span className="text-[14px] text-muted-foreground">11:15 · Telegram</span>
+                </div>
+                <div className="flex items-center justify-between gap-3">
+                  <span className="text-[14px] text-muted-foreground">+998 94 *** 55 90</span>
+                  <StatusBadge tone="b-green">O'qildi</StatusBadge>
+                </div>
+              </div>
+              <div className="flex flex-col items-stretch justify-between gap-1 border-b border-[#F0F1F3] py-3 text-[15px] last:border-b-0">
+                <div className="flex items-center justify-between gap-3">
+                  <span className="font-medium">Qarz eslatmasi</span>
+                  <span className="text-[14px] text-muted-foreground">10:02 · SMS</span>
+                </div>
+                <div className="flex items-center justify-between gap-3">
+                  <span className="text-[14px] text-muted-foreground">+998 97 *** 18 40</span>
+                  <StatusBadge tone="b-green">Yetkazildi</StatusBadge>
+                </div>
+              </div>
+            </div>
+          </aside>
+        </div>
+      </main>
     </>
   )
 }
