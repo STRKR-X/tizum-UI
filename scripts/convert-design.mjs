@@ -94,6 +94,7 @@ function linkTarget(href) {
 // ---- interactive transforms ----
 const used = new Set()
 let usesAct = false
+let usesBrand = false
 let pageName = ''
 
 const LINK_MAP = {
@@ -130,6 +131,14 @@ function isSeg(node) {
 function special(node) {
   const tag = node.rawTagName
   const classes = clsOf(node)
+
+  // Company logo block (logo tile + name) -> <Brand />
+  const firstEl = elKids(node)[0]
+  if (tag === 'div' && firstEl?.hasAttribute?.('data-picture-slot') && /KOMPANIYA/.test(node.text)) {
+    usesBrand = true
+    const onDark = /background:\s*#fff\b/i.test(firstEl.getAttribute('style') || '')
+    return `<Brand tone="${onDark ? 'light' : 'dark'}" height={${onDark ? 30 : 22}} />`
+  }
 
   if (isSeg(node)) {
     used.add('Seg')
@@ -218,7 +227,7 @@ function conv(node, ind = '') {
 
 function convPlain(node, extraAttrs = []) {
   if (node.nodeType === 3) {
-    const t = node.rawText
+    const t = node.rawText.replace(/\[KOMPANIYA\]/g, 'TIZUM')
     if (!t.trim()) return t.includes('\n') ? '' : t
     return t.replace(/[{}>]/g, (c) => (c === '>' ? '&gt;' : `{'${c}'}`))
   }
@@ -272,6 +281,7 @@ function toComponent(name, jsx) {
   if (usesLink) imports.push("import { Link } from 'react-router-dom'")
   const ui = [...used]
   if (usesAct) ui.push('useAct')
+  if (usesBrand) imports.push("import { Brand } from '../components/Brand'")
   if (ui.length) imports.push(`import { ${ui.sort().join(', ')} } from '../components/ui'`)
   const head = usesAct ? '  const act = useAct()\n' : ''
   return `${imports.join('\n')}${imports.length ? '\n\n' : ''}export default function ${name}() {\n${head}  return (\n    <>\n${jsx}\n    </>\n  )\n}\n`
@@ -281,6 +291,7 @@ fs.mkdirSync(outDir, { recursive: true })
 for (const [file, name, mode] of PAGES) {
   usesLink = false
   usesAct = false
+  usesBrand = false
   used.clear()
   pageName = name
   const html = fs.readFileSync(path.join(designDir, file + '.dc.html'), 'utf8')

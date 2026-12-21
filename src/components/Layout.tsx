@@ -1,6 +1,7 @@
 import { useState, type ReactNode } from 'react'
 import { NavLink, Outlet, useLocation } from 'react-router-dom'
 import LogoutModal from './LogoutModal'
+import { Brand } from './Brand'
 
 type NavItem = { to: string; label: string; icon: ReactNode; match?: string[] }
 
@@ -68,22 +69,9 @@ export default function Layout() {
           position: 'sticky', top: 0, height: '100vh', overflowY: 'auto',
         }}
       >
-        <div style={{ display: 'flex', alignItems: 'center', gap: 12, padding: '0 8px 18px' }}>
-          <div
-            style={{
-              width: 46, height: 46, borderRadius: 12, background: 'var(--accent)', color: '#fff',
-              display: 'flex', alignItems: 'center', justifyContent: 'center', flex: 'none',
-            }}
-          >
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
-              <path d="M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11z" />
-            </svg>
-          </div>
-          <div style={{ display: 'flex', flexDirection: 'column', minWidth: 0 }}>
-            <span style={{ fontWeight: 700, fontSize: 18 }}>[KOMPANIYA]</span>
-            <span className="muted" style={{ fontSize: 14 }}>ERP tizimi</span>
-          </div>
-        </div>
+        <NavLink to="/" aria-label="Bosh sahifa" style={{ display: 'block', padding: '6px 14px 22px', textDecoration: 'none' }}>
+          <Brand tone="dark" height={22} />
+        </NavLink>
         <NavList items={MAIN_NAV} />
         <span style={{ fontSize: 13, fontWeight: 600, color: '#6B7280', padding: '18px 14px 6px' }}>Yo'nalishlar</span>
         <NavList items={DIR_NAV} />
