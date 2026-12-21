@@ -1,8 +1,19 @@
 import { createContext, useCallback, useContext, useEffect, useState, type ReactNode } from 'react'
 import { formatSum } from '@/lib/format'
-import { CANCELLED, ORDERS, STATUS_BADGE, type Direction, type Order, type PayMethod } from './orders'
+import {
+  CANCELLED,
+  ORDERS,
+  sampleExpenses,
+  samplePayments,
+  type Expense,
+  STATUS_BADGE,
+  type Direction,
+  type Order,
+  type PayMethod,
+} from './orders'
 
 const STORAGE_KEY = 'tizum.orders.v1'
+const EXPENSES_KEY = 'tizum.expenses.v1'
 
 type OrdersCtx = {
   orders: Order[]
@@ -10,28 +21,58 @@ type OrdersCtx = {
   setStatus: (id: string, status: string, note?: string) => void
   addPayment: (id: string, amount: number, method: PayMethod) => void
   cancelOrder: (id: string, reason: string) => void
+  expenses: Expense[]
+  addExpense: (e: Omit<Expense, 'id' | 'at'>) => void
   nextId: (dir: Direction) => string
   reset: () => void
 }
 
 const OrdersContext = createContext<OrdersCtx | null>(null)
 
+/** Sample orders get their payments the first time they are loaded. */
+function withSamplePayments(list: Order[]): Order[] {
+  const seed = samplePayments()
+  return list.map((o) => (!o.payments && seed[o.id] ? { ...o, payments: seed[o.id] } : o))
+}
+
 function load(): Order[] {
   try {
     const raw = localStorage.getItem(STORAGE_KEY)
-    if (raw) return JSON.parse(raw) as Order[]
+    if (raw) return withSamplePayments(JSON.parse(raw) as Order[])
   } catch {
     /* ignore broken storage */
   }
-  return ORDERS
+  return withSamplePayments(ORDERS)
+}
+
+function loadExpenses(): Expense[] {
+  try {
+    const raw = localStorage.getItem(EXPENSES_KEY)
+    if (raw) return JSON.parse(raw) as Expense[]
+  } catch {
+    /* ignore broken storage */
+  }
+  return sampleExpenses()
 }
 
 export function OrdersProvider({ children }: { children: ReactNode }) {
   const [orders, setOrders] = useState<Order[]>(load)
 
+  const [expenses, setExpenses] = useState<Expense[]>(loadExpenses)
+
   useEffect(() => {
     localStorage.setItem(STORAGE_KEY, JSON.stringify(orders))
   }, [orders])
+
+  useEffect(() => {
+    localStorage.setItem(EXPENSES_KEY, JSON.stringify(expenses))
+  }, [expenses])
+
+  const addExpense = useCallback(
+    (e: Omit<Expense, 'id' | 'at'>) =>
+      setExpenses((list) => [{ ...e, id: crypto.randomUUID(), at: new Date().toISOString() }, ...list]),
+    [],
+  )
 
   const addOrder = useCallback((order: Order) => setOrders((list) => [order, ...list]), [])
 
@@ -87,10 +128,15 @@ export function OrdersProvider({ children }: { children: ReactNode }) {
     [orders],
   )
 
-  const reset = useCallback(() => setOrders(ORDERS), [])
+  const reset = useCallback(() => {
+    setOrders(withSamplePayments(ORDERS))
+    setExpenses(sampleExpenses())
+  }, [])
 
   return (
-    <OrdersContext.Provider value={{ orders, addOrder, setStatus, addPayment, cancelOrder, nextId, reset }}>
+    <OrdersContext.Provider
+      value={{ orders, addOrder, setStatus, addPayment, cancelOrder, expenses, addExpense, nextId, reset }}
+    >
       {children}
     </OrdersContext.Provider>
   )

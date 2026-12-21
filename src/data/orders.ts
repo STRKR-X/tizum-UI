@@ -211,3 +211,49 @@ export function openingRecords(paid: number, method: PayMethod, note: string) {
     ],
   }
 }
+
+/* ---------- Sample payments ---------- */
+
+/** A time relative to now: minutes ago today, or a set time some days back. */
+const ago = (minutes: number) => new Date(Date.now() - minutes * 60_000).toISOString()
+const daysAgo = (days: number, hm: string) => {
+  const d = new Date()
+  d.setDate(d.getDate() - days)
+  const [h, m] = hm.split(':').map(Number)
+  d.setHours(h, m, 0, 0)
+  return d.toISOString()
+}
+
+/** Payments of the sample orders; each adds up to the order's paid amount (sum - rest). */
+export function samplePayments(): Record<string, Payment[]> {
+  return {
+    '#1051': [{ at: ago(18), amount: 180000, method: 'Naqd' }],
+    '#1024': [{ at: ago(39), amount: 50000, method: 'Karta' }],
+    '#2045': [{ at: ago(72), amount: 200000, method: 'Click' }],
+    '#1019': [{ at: ago(150), amount: 65000, method: 'Naqd' }],
+    '#1012': [{ at: ago(320), amount: 240000, method: 'Karta' }],
+    '#2039': [{ at: daysAgo(1, '16:20'), amount: 1000000, method: 'Karta' }],
+    '#1039': [{ at: daysAgo(2, '11:05'), amount: 100000, method: 'Naqd' }],
+    '#2031': [{ at: daysAgo(6, '15:40'), amount: 2300000, method: 'Karta' }],
+  }
+}
+
+/* ---------- Kassa expenses ---------- */
+
+export const EXPENSE_KINDS = ['Kimyo vositalari', "Yoqilg'i", 'Ijara', 'Boshqa'] as const
+export type ExpenseKind = (typeof EXPENSE_KINDS)[number]
+export type Expense = {
+  id: string
+  at: string
+  kind: ExpenseKind
+  amount: number
+  source: 'Naqd' | 'Karta'
+  note: string
+}
+
+export function sampleExpenses(): Expense[] {
+  return [
+    { id: 'e2', at: ago(56), kind: 'Kimyo vositalari', amount: 240000, source: 'Naqd', note: "«Tozalik» do'koni" },
+    { id: 'e1', at: ago(290), kind: "Yoqilg'i", amount: 80000, source: 'Naqd', note: 'Damas 01 A 123 BC' },
+  ]
+}

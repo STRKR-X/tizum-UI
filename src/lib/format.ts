@@ -37,3 +37,35 @@ export const stamp = (iso: string) => {
   const d = new Date(iso)
   return `${ddmm(d)} · ${pad(d.getHours())}:${pad(d.getMinutes())}`
 }
+
+const MONTHS = [
+  'yanvar',
+  'fevral',
+  'mart',
+  'aprel',
+  'may',
+  'iyun',
+  'iyul',
+  'avgust',
+  'sentabr',
+  'oktabr',
+  'noyabr',
+  'dekabr',
+]
+
+/** "Shanba, 21-dekabr" */
+export const longDate = (d: Date) => `${weekday(d)}, ${d.getDate()}-${MONTHS[d.getMonth()]}`
+
+/** "14:52" */
+export const hhmm = (d: Date) => `${pad(d.getHours())}:${pad(d.getMinutes())}`
+
+export const startOfDay = (d: Date) => new Date(d.getFullYear(), d.getMonth(), d.getDate())
+
+/** "dd.mm" of an order -> the date with that day and month nearest to now (no year is stored). */
+export const parseDdmm = (s: string, now = new Date()) => {
+  const [d, m] = s.split('.').map(Number)
+  const candidates = [-1, 0, 1].map((dy) => new Date(now.getFullYear() + dy, (m || 1) - 1, d || 1))
+  return candidates.reduce((best, c) =>
+    Math.abs(c.getTime() - now.getTime()) < Math.abs(best.getTime() - now.getTime()) ? c : best,
+  )
+}
