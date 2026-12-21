@@ -1,4 +1,4 @@
-:root{--accent:#0F7C8F}
+:root{--brand:#0F7C8F}
 body{margin:0;font-family:Inter,system-ui,sans-serif;color:#111827;background:#fff}
 a{color:#0F7C8F;text-decoration:none}a:hover{color:#0B6474;text-decoration:underline}
 .card{background:#fff;border:1px solid #E5E7EB;border-radius:18px;padding:24px;box-sizing:border-box}
@@ -69,14 +69,14 @@ input,textarea,select,button{font:inherit}
 .t tbody tr{transition:background .1s}
 .t tbody tr:hover td,.t tbody tr:hover th{background:#FAFBFC}
 .sw{transition:background .15s}.sw::after{transition:left .15s}
-:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
 .btn2:disabled{opacity:.45;cursor:not-allowed}
 .toast-error svg{color:#FCA5A5}
 .inp{border:1px solid #E5E7EB;border-radius:10px;height:40px;padding:0 10px;font-size:15px;box-sizing:border-box;background:#fff;width:100%;min-width:0;color:#111827}
-.inp:focus{outline:2px solid var(--accent);outline-offset:-1px;border-color:transparent}
+.inp:focus{outline:2px solid var(--brand);outline-offset:-1px;border-color:transparent}
 .inp.num{text-align:right}
 select.inp{padding-right:6px}
-.field:focus-within{outline:2px solid var(--accent);outline-offset:-1px;border-color:transparent}
+.field:focus-within{outline:2px solid var(--brand);outline-offset:-1px;border-color:transparent}
 .icon-btn{width:36px;height:36px;border:0;background:transparent;border-radius:8px;color:#9CA3AF;cursor:pointer;display:inline-flex;align-items:center;justify-content:center}
 .icon-btn:hover{background:#FDECEC;color:#C62828}
 .pick{border:1px solid #E5E7EB;border-radius:14px;padding:14px 16px;background:#fff;cursor:pointer;text-align:left;display:flex;flex-direction:column;gap:4px;font-size:15px}
@@ -84,4 +84,4 @@ select.inp{padding-right:6px}
 .pick.on{border-color:#8FD0DA;background:#F3FAFB;box-shadow:0 0 0 1px #8FD0DA inset}
 .pick:disabled{cursor:not-allowed;background:#F9FAFB;opacity:.7}
 .err{color:#C62828;font-size:13px}
-.linklike{border:0;background:none;padding:0;color:var(--accent);font-size:15px;cursor:pointer}.linklike:hover{text-decoration:underline}
+.linklike{border:0;background:none;padding:0;color:var(--brand);font-size:15px;cursor:pointer}.linklike:hover{text-decoration:underline}

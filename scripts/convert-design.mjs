@@ -39,7 +39,7 @@ const RENAME = {
   crossorigin: 'crossOrigin', datetime: 'dateTime', contenteditable: 'contentEditable',
 }
 
-const accent = (s) => s.replace(/\{\{\s*accent\s*\}\}/g, 'var(--accent)')
+const accent = (s) => s.replace(/\{\{\s*accent\s*\}\}/g, 'var(--brand)')
 const camel = (s) => s.replace(/-([a-z])/g, (_, c) => c.toUpperCase())
 
 function parseAttrs(raw) {
@@ -95,6 +95,8 @@ function linkTarget(href) {
 const used = new Set()
 let usesAct = false
 let usesBrand = false
+let usesButton = false
+let usesBadge = false
 let pageName = ''
 
 const LINK_MAP = {
@@ -193,11 +195,56 @@ function special(node) {
     node.setAttribute('href', '#')
   }
 
+  // Link styled as a button -> <Button asChild><Link/></Button>
+  if (tag === 'a' && (classes.includes('btn') || classes.includes('btn2')) && !node.getAttribute('data-btn-done')) {
+    usesButton = true
+    const rest = classes.filter((c) => !['btn', 'btn2', 'btn-s'].includes(c))
+    if (rest.length) node.setAttribute('class', rest.join(' '))
+    else node.removeAttribute('class')
+    const st = (node.getAttribute('style') || '')
+      .replace(/background:\s*(\{\{\s*accent\s*\}\}|#0F7C8F)\s*;?/gi, '')
+      .replace(/text-decoration:\s*none\s*;?/gi, '').trim()
+    if (st) node.setAttribute('style', st)
+    else node.removeAttribute('style')
+    node.setAttribute('data-btn-done', '1')
+    const variant = classes.includes('btn2') ? ' variant="outline"' : ''
+    const size = classes.includes('btn-s') ? ' size="default"' : ' size="lg"'
+    const innerJsx = conv(node).replace(/ data-btn-done="1"/, '')
+    return `<Button asChild${variant}${size}>${innerJsx}</Button>`
+  }
+
+  // Status pill -> <StatusBadge tone="b-…">
+  const tone = classes.find((c) => /^b-[a-z]+$/.test(c))
+  if (classes.includes('badge') && tone) {
+    usesBadge = true
+    const rest = classes.filter((c) => c !== 'badge' && c !== tone)
+    return `<StatusBadge tone="${tone}"${classProp(rest)}${styleProp(node)}>${inner(node)}</StatusBadge>`
+  }
+
   if (tag === 'button') {
     const t = textOf(node)
     if (/Yangi buyurtma/.test(t)) {
       used.add('NewOrderButton')
-      return `<NewOrderButton${classProp(classes)}${styleProp(node)}>${inner(node)}</NewOrderButton>`
+      return `<NewOrderButton${classes.includes('btn2') ? ' variant="outline"' : ''}${classes.includes('btn-s') ? ' size="default"' : ''}>${inner(node)}</NewOrderButton>`
+    }
+    // .btn / .btn2 -> shadcn <Button>
+    if (classes.includes('btn') || classes.includes('btn2')) {
+      usesButton = true
+      const rest = classes.filter((c) => !['btn', 'btn2', 'btn-s'].includes(c))
+      if (rest.length) node.setAttribute('class', rest.join(' '))
+      else node.removeAttribute('class')
+      const st = (node.getAttribute('style') || '').replace(/background:\s*(\{\{\s*accent\s*\}\}|#0F7C8F)\s*;?/gi, '').trim()
+      if (st) node.setAttribute('style', st)
+      else node.removeAttribute('style')
+      const label = t || node.getAttribute('aria-label') || ''
+      const extra = ['type="button"']
+      if (classes.includes('btn2')) extra.push('variant="outline"')
+      extra.push(classes.includes('btn-s') ? 'size="default"' : 'size="lg"')
+      if (label && !NO_ACTION.test(label)) {
+        usesAct = true
+        extra.push(`onClick={act(${JSON.stringify(label)})}`)
+      }
+      return convPlain(node, extra).replace(/^<button/, '<Button').replace(/<\/button>$/, '</Button>').replace(/^(<Button[^>]*?) \/>$/, '$1 />')
     }
     const label = t || node.getAttribute('aria-label') || ''
     const extra = ['type="button"']
@@ -282,7 +329,9 @@ function toComponent(name, jsx) {
   const ui = [...used]
   if (usesAct) ui.push('useAct')
   if (usesBrand) imports.push("import { Brand } from '../components/Brand'")
-  if (ui.length) imports.push(`import { ${ui.sort().join(', ')} } from '../components/ui'`)
+  if (usesButton) imports.push("import { Button } from '@/components/ui/button'")
+  if (usesBadge) imports.push("import { StatusBadge } from '../components/StatusBadge'")
+  if (ui.length) imports.push(`import { ${ui.sort().join(', ')} } from '../components/interactive'`)
   const head = usesAct ? '  const act = useAct()\n' : ''
   return `${imports.join('\n')}${imports.length ? '\n\n' : ''}export default function ${name}() {\n${head}  return (\n    <>\n${jsx}\n    </>\n  )\n}\n`
 }
@@ -292,6 +341,8 @@ for (const [file, name, mode] of PAGES) {
   usesLink = false
   usesAct = false
   usesBrand = false
+  usesButton = false
+  usesBadge = false
   used.clear()
   pageName = name
   const html = fs.readFileSync(path.join(designDir, file + '.dc.html'), 'utf8')

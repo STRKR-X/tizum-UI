@@ -1,58 +1,62 @@
-import { useState, type ReactNode } from 'react'
+import { useState } from 'react'
 import { NavLink, Outlet, useLocation } from 'react-router-dom'
+import {
+  Banknote, ClipboardList, Factory, House, LogOut, MessageSquare, Settings, Shirt, Sparkles, Truck, UserRound, Users,
+  type LucideIcon,
+} from 'lucide-react'
+import { cn } from '@/lib/utils'
+import { Avatar } from '@/components/Avatar'
+import { Button } from '@/components/ui/button'
+import { Separator } from '@/components/ui/separator'
 import LogoutModal from './LogoutModal'
 import { Brand } from './Brand'
 
-type NavItem = { to: string; label: string; icon: ReactNode; match?: string[] }
-
-const svg = (children: ReactNode) => (
-  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" aria-hidden="true">
-    {children}
-  </svg>
-)
+type NavItem = { to: string; label: string; icon: LucideIcon; match?: string[] }
 
 const MAIN_NAV: NavItem[] = [
-  { to: '/', label: 'Korxona boshqaruvi', icon: svg(<path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z" />) },
-  {
-    to: '/buyurtmalar', label: 'Buyurtmalar', match: ['/buyurtmalar', '/gilam'],
-    icon: svg(<><rect x="5" y="3" width="14" height="18" rx="2" /><path d="M9 8h6M9 12h6M9 16h4" /></>),
-  },
-  { to: '/tsex', label: 'Tsex', icon: svg(<><rect x="4" y="3" width="16" height="18" rx="2" /><circle cx="12" cy="13" r="4" /><path d="M8 7h.01M11 7h.01" /></>) },
-  { to: '/yetkazish', label: 'Yetkazish', icon: svg(<><path d="M3 6h11v10H3zM14 10h4l3 3v3h-7" /><circle cx="7" cy="18" r="2" /><circle cx="17" cy="18" r="2" /></>) },
-  { to: '/mijozlar', label: 'Mijozlar', icon: svg(<><circle cx="9" cy="8" r="4" /><path d="M2 21c0-4 3-6 7-6s7 2 7 6M17 11a3 3 0 1 0 0-6M22 20c0-3-2-5-5-5" /></>) },
-  { to: '/kassa', label: 'Kassa', icon: svg(<><rect x="3" y="6" width="18" height="13" rx="2" /><path d="M3 10h18M7 15h3" /></>) },
-  { to: '/xodimlar', label: 'Xodimlar', icon: svg(<><circle cx="12" cy="8" r="4" /><path d="M4 21c0-4 4-6 8-6s8 2 8 6" /></>) },
-  { to: '/sms', label: 'SMS', icon: svg(<path d="M4 5h16v11H9l-5 4z" />) },
+  { to: '/', label: 'Korxona boshqaruvi', icon: House },
+  { to: '/buyurtmalar', label: 'Buyurtmalar', icon: ClipboardList, match: ['/buyurtmalar', '/gilam'] },
+  { to: '/tsex', label: 'Tsex', icon: Factory },
+  { to: '/yetkazish', label: 'Yetkazish', icon: Truck },
+  { to: '/mijozlar', label: 'Mijozlar', icon: Users },
+  { to: '/kassa', label: 'Kassa', icon: Banknote },
+  { to: '/xodimlar', label: 'Xodimlar', icon: UserRound },
+  { to: '/sms', label: 'SMS', icon: MessageSquare },
 ]
 
 const DIR_NAV: NavItem[] = [
-  { to: '/ximchistka', label: 'Ximchistka', icon: svg(<><path d="M20 12l-8 8-9-9V3h8z" /><circle cx="7.5" cy="7.5" r="1.5" /></>) },
-  {
-    to: '/cleaning', label: 'Cleaning',
-    icon: svg(<path d="M5 6c0-1.5 1.5-3 4-3s3 1.5 3 3-1 2-3 3-3 2-3 3.5S7.5 15 9 15h9M14 21H6c-1.5 0-2-1-2-2s.5-2 2-2h12" />),
-  },
-  {
-    to: '/sozlamalar', label: 'Sozlamalar',
-    icon: svg(<><circle cx="12" cy="12" r="3" /><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1" /></>),
-  },
+  { to: '/ximchistka', label: 'Ximchistka', icon: Shirt },
+  { to: '/cleaning', label: 'Cleaning', icon: Sparkles },
+  { to: '/sozlamalar', label: 'Sozlamalar', icon: Settings },
 ]
 
 function isActive(item: NavItem, pathname: string) {
-  const prefixes = item.match ?? [item.to]
   if (item.to === '/') return pathname === '/'
-  return prefixes.some((p) => pathname === p || pathname.startsWith(p + '/'))
+  return (item.match ?? [item.to]).some((p) => pathname === p || pathname.startsWith(p + '/'))
 }
 
 function NavList({ items }: { items: NavItem[] }) {
   const { pathname } = useLocation()
   return (
-    <nav style={{ display: 'flex', flexDirection: 'column', gap: 4 }}>
-      {items.map((item) => (
-        <NavLink key={item.to} to={item.to} className={() => 'nav' + (isActive(item, pathname) ? ' on' : '')}>
-          {item.icon}
-          {item.label}
-        </NavLink>
-      ))}
+    <nav className="flex flex-col gap-1">
+      {items.map((item) => {
+        const active = isActive(item, pathname)
+        const Icon = item.icon
+        return (
+          <NavLink
+            key={item.to}
+            to={item.to}
+            aria-current={active ? 'page' : undefined}
+            className={cn(
+              'flex min-h-11 items-center gap-3.5 rounded-[10px] px-3.5 py-2.5 text-base text-slate-800 no-underline transition-colors hover:bg-muted hover:text-foreground hover:no-underline',
+              active && 'bg-accent font-medium text-accent-foreground hover:bg-accent hover:text-accent-foreground',
+            )}
+          >
+            <Icon className="size-5 shrink-0" strokeWidth={1.7} />
+            {item.label}
+          </NavLink>
+        )
+      })}
     </nav>
   )
 }
@@ -61,40 +65,31 @@ export default function Layout() {
   const [logoutOpen, setLogoutOpen] = useState(false)
 
   return (
-    <div style={{ display: 'flex', flexWrap: 'wrap', minHeight: '100vh', background: '#fff', position: 'relative' }}>
-      <aside
-        style={{
-          flex: '1 1 260px', maxWidth: 300, borderRight: '1px solid #ECEEF1', padding: '24px 16px 20px',
-          boxSizing: 'border-box', display: 'flex', flexDirection: 'column', gap: 6,
-          position: 'sticky', top: 0, height: '100vh', overflowY: 'auto',
-        }}
-      >
-        <NavLink to="/" aria-label="Bosh sahifa" style={{ display: 'block', padding: '6px 14px 22px', textDecoration: 'none' }}>
+    <div className="relative flex min-h-screen flex-wrap bg-background">
+      <aside className="sticky top-0 flex h-screen max-w-[300px] flex-[1_1_260px] flex-col gap-1.5 overflow-y-auto border-r border-[#ECEEF1] px-4 pt-6 pb-5">
+        <NavLink to="/" aria-label="Bosh sahifa" className="block px-3.5 pt-1.5 pb-5 no-underline">
           <Brand tone="dark" height={22} />
         </NavLink>
         <NavList items={MAIN_NAV} />
-        <span style={{ fontSize: 13, fontWeight: 600, color: '#6B7280', padding: '18px 14px 6px' }}>Yo'nalishlar</span>
+        <span className="px-3.5 pt-[18px] pb-1.5 text-[13px] font-semibold text-muted-foreground">Yo'nalishlar</span>
         <NavList items={DIR_NAV} />
-        <div style={{ marginTop: 'auto', borderTop: '1px solid #ECEEF1', padding: '18px 8px 0', display: 'flex', alignItems: 'center', gap: 12 }}>
-          <div className="av" style={{ width: 44, height: 44, fontSize: 15 }}>BT</div>
-          <div style={{ display: 'flex', flexDirection: 'column', flex: 1, minWidth: 0 }}>
-            <span style={{ fontSize: 16, fontWeight: 600 }}>Bobur Tursunov</span>
-            <span className="muted" style={{ fontSize: 14 }}>Rahbar</span>
+
+        <div className="mt-auto">
+          <Separator className="mb-[18px] bg-[#ECEEF1]" />
+          <div className="flex items-center gap-3 px-2">
+            <Avatar name="Bobur Tursunov" className="size-11 text-[15px]" />
+            <div className="flex min-w-0 flex-1 flex-col">
+              <span className="text-base font-semibold">Bobur Tursunov</span>
+              <span className="text-sm text-muted-foreground">Rahbar</span>
+            </div>
+            <Button variant="ghost" size="icon" aria-label="Chiqish" className="text-muted-foreground" onClick={() => setLogoutOpen(true)}>
+              <LogOut className="size-5" strokeWidth={1.7} />
+            </Button>
           </div>
-          <button
-            type="button"
-            aria-label="Chiqish"
-            onClick={() => setLogoutOpen(true)}
-            style={{ color: '#6B7280', width: 40, height: 40, display: 'flex', alignItems: 'center', justifyContent: 'center', border: 0, background: 'transparent', cursor: 'pointer' }}
-          >
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" aria-hidden="true">
-              <path d="M14 4h5v16h-5M10 8l-4 4 4 4M6 12h10" />
-            </svg>
-          </button>
         </div>
       </aside>
       <Outlet />
-      {logoutOpen && <LogoutModal onClose={() => setLogoutOpen(false)} />}
+      <LogoutModal open={logoutOpen} onOpenChange={setLogoutOpen} />
     </div>
   )
 }
