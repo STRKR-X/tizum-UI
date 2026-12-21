@@ -1,4 +1,7 @@
-export const formatSum = (n: number) => Math.round(n).toLocaleString('ru-RU').replace(/\u00a0/g, ' ')
+export const formatSum = (n: number) =>
+  Math.round(n)
+    .toLocaleString('ru-RU')
+    .replace(/\u00a0/g, ' ')
 
 /** "3,5" / "3.5" -> 3.5; anything unparsable -> 0 */
 export const parseDec = (s: string) => {
@@ -27,4 +30,10 @@ export const toInputDate = (d: Date) => `${d.getFullYear()}-${pad(d.getMonth() +
 export const fromInputDate = (s: string) => {
   const [y, m, d] = s.split('-').map(Number)
   return y ? new Date(y, m - 1, d) : new Date()
+}
+
+/** ISO timestamp -> "21.12 · 14:05" */
+export const stamp = (iso: string) => {
+  const d = new Date(iso)
+  return `${ddmm(d)} · ${pad(d.getHours())}:${pad(d.getMinutes())}`
 }

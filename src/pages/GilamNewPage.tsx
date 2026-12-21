@@ -29,6 +29,7 @@ import { Input } from '@/components/ui/input'
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select'
 import { Separator } from '@/components/ui/separator'
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table'
+import { openingRecords, orderPath } from '@/data/orders'
 import { useOrders } from '@/data/store'
 import {
   addDays,
@@ -113,9 +114,16 @@ export default function GilamNewPage() {
       due: ddmm(ready),
       sum: total,
       rest: total - paid,
+      address: delivery ? client.address.trim() : undefined,
+      items: rows.map((r) => ({
+        name: `${r.type} ${r.w}×${r.l} m`,
+        detail: `${formatDec(area(r))} m² × ${formatSum(rate(r))}${r.stain ? " · dog' ketkazish" : ''}`,
+        sum: rowSum(r),
+      })),
+      ...openingRecords(paid, 'Naqd', delivery ? `olib kelish ${ddmm(start)}, ${slot}` : 'filialda'),
     })
     toast(sendToDriver && delivery ? `Buyurtma ${id} saqlandi va haydovchiga yuborildi` : `Buyurtma ${id} saqlandi`)
-    navigate('/buyurtmalar')
+    navigate(orderPath(id))
   }
 
   const aside = (

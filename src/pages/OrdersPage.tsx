@@ -1,4 +1,5 @@
 import { useMemo, useState } from 'react'
+import { Link, useNavigate } from 'react-router-dom'
 import { ChevronLeft, ChevronRight, Plus, Search } from 'lucide-react'
 import { cn } from '@/lib/utils'
 import { Chip, ChipGroup, NewOrderButton } from '@/components/interactive'
@@ -7,7 +8,7 @@ import { Button } from '@/components/ui/button'
 import { Card } from '@/components/ui/card'
 import { Input } from '@/components/ui/input'
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table'
-import { DIR_COLORS, formatSum, type Direction, type Order } from '@/data/orders'
+import { DIR_COLORS, formatSum, orderPath, type Direction, type Order } from '@/data/orders'
 import { useOrders } from '@/data/store'
 
 const PAGE_SIZE = 5
@@ -35,6 +36,7 @@ function matchesQuery(o: Order, q: string) {
 
 export default function OrdersPage() {
   const { orders: ORDERS } = useOrders()
+  const navigate = useNavigate()
   const [dir, setDir] = useState<string>('Hammasi')
   const [status, setStatus] = useState('Barchasi')
   const [query, setQuery] = useState('')
@@ -129,9 +131,17 @@ export default function OrdersPage() {
             </TableHeader>
             <TableBody>
               {visible.map((o) => (
-                <TableRow key={o.id} className="border-[#F0F1F3]">
+                <TableRow
+                  key={o.id}
+                  className="cursor-pointer border-[#F0F1F3]"
+                  onClick={(e) => {
+                    if (!(e.target as HTMLElement).closest('a')) navigate(orderPath(o.id))
+                  }}
+                >
                   <TableCell className="px-3 py-3.5">
-                    <div className="font-semibold">{o.id}</div>
+                    <Link to={orderPath(o.id)} className="font-semibold text-foreground hover:text-primary">
+                      {o.id}
+                    </Link>
                     <div className="text-sm text-muted-foreground">{o.date}</div>
                   </TableCell>
                   <TableCell className="px-3 py-3.5">

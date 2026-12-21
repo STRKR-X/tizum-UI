@@ -27,6 +27,7 @@ import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { Separator } from '@/components/ui/separator'
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table'
+import { openingRecords, orderPath } from '@/data/orders'
 import { useOrders } from '@/data/store'
 import { addDays, ddmm, ddmmyyyy, formatSum, parseMoney } from '@/lib/format'
 
@@ -144,11 +145,18 @@ export default function XimNewPage() {
       due: ddmm(ready),
       sum: total,
       rest: total - paid,
+      address: mode === 'Olib kelish bilan' ? client.address.trim() : undefined,
+      items: items.map((it, i) => ({
+        name: `#${num}-${String(i + 1).padStart(2, '0')} · ${it.name}`,
+        detail: [it.service, checkBadge(it)[0], it.note].filter(Boolean).join(' · '),
+        sum: it.price,
+      })),
+      ...openingRecords(paid, payment === 'Karta' ? 'Karta' : 'Naqd', `${items.length} ta kiyim`),
     })
     toast(
       printQr ? `Buyurtma ${id} saqlandi · ${items.length} ta QR chop etishga yuborildi` : `Buyurtma ${id} saqlandi`,
     )
-    navigate('/buyurtmalar')
+    navigate(orderPath(id))
   }
 
   const aside = (

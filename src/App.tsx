@@ -3,6 +3,7 @@ import Layout from './components/Layout'
 import LoginPage from './pages/LoginPage'
 import DashboardPage from './pages/DashboardPage'
 import OrdersPage from './pages/OrdersPage'
+import OrderDetailPage from './pages/OrderDetailPage'
 import TsexPage from './pages/TsexPage'
 import GilamNewPage from './pages/GilamNewPage'
 import XimNewPage from './pages/XimNewPage'
@@ -23,6 +24,7 @@ export default function App() {
       <Route element={<Layout />}>
         <Route index element={<DashboardPage />} />
         <Route path="buyurtmalar" element={<OrdersPage />} />
+        <Route path="buyurtmalar/:num" element={<OrderDetailPage />} />
         <Route path="gilam/yangi" element={<GilamNewPage />} />
         <Route path="tsex" element={<TsexPage />} />
         <Route path="ximchistka" element={<XimStatusPage />} />

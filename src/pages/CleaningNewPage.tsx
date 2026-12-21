@@ -25,6 +25,7 @@ import { StatusBadge } from '@/components/StatusBadge'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { Separator } from '@/components/ui/separator'
+import { openingRecords, orderPath } from '@/data/orders'
 import { useOrders } from '@/data/store'
 import { addDays, ddmm, formatSum, fromInputDate, parseDec, toInputDate, weekday } from '@/lib/format'
 
@@ -125,9 +126,15 @@ export default function CleaningNewPage() {
       due: ddmm(day),
       sum: total,
       rest: total - paid,
+      address: client.address.trim(),
+      items: [
+        ...(base > 0 ? [{ name: service, detail: `${area} m² × ${formatSum(rateM2)} · ${place}`, sum: base }] : []),
+        ...extraLines.map((l) => ({ name: l.label, sum: l.sum })),
+      ],
+      ...openingRecords(paid, 'Naqd', `${ddmm(day)} ${time}, ${crew}`),
     })
     toast(sendToCrew ? `Buyurtma ${id} saqlandi va ${crew}ga yuborildi` : `Buyurtma ${id} saqlandi`)
-    navigate('/buyurtmalar')
+    navigate(orderPath(id))
   }
 
   const aside = (
