@@ -11,13 +11,25 @@ import { Command, CommandEmpty, CommandGroup, CommandInput, CommandItem, Command
 import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select'
-import { findClients, type Client } from '@/data/clients'
+import { findClients, phoneKey, type Client } from '@/data/clients'
+import { CANCELLED, type Order } from '@/data/orders'
+import { useOrders } from '@/data/store'
 import { formatSum, parseMoney } from '@/lib/format'
 
 /* ---------- Page shell for the new-order forms ---------- */
 
-export function NewOrderShell({ subtitle, headerRight, aside, children, footnote }: {
-  subtitle: string; headerRight?: ReactNode; aside: ReactNode; children: ReactNode; footnote?: ReactNode
+export function NewOrderShell({
+  subtitle,
+  headerRight,
+  aside,
+  children,
+  footnote,
+}: {
+  subtitle: string
+  headerRight?: ReactNode
+  aside: ReactNode
+  children: ReactNode
+  footnote?: ReactNode
 }) {
   return (
     <main className="flex min-w-0 flex-[999_1_600px] flex-col gap-6 px-10 pt-8 pb-10">
@@ -40,7 +52,17 @@ export function NewOrderShell({ subtitle, headerRight, aside, children, footnote
 }
 
 /** Section card with a title row. */
-export function Card({ title, right, children, gap = 16 }: { title: ReactNode; right?: ReactNode; children: ReactNode; gap?: number }) {
+export function Card({
+  title,
+  right,
+  children,
+  gap = 16,
+}: {
+  title: ReactNode
+  right?: ReactNode
+  children: ReactNode
+  gap?: number
+}) {
   return (
     <UiCard className="rounded-[18px] p-6 shadow-none" style={{ gap }}>
       <div className="flex flex-wrap items-center justify-between gap-3">
@@ -58,7 +80,13 @@ export function SummaryLines({ lines }: { lines: [ReactNode, ReactNode][] }) {
   return (
     <div className="flex flex-col text-[15px]">
       {lines.map(([k, v], i) => (
-        <div key={i} className={cn('flex items-center justify-between gap-3 py-2.5', i < lines.length - 1 && 'border-b border-[#F0F1F3]')}>
+        <div
+          key={i}
+          className={cn(
+            'flex items-center justify-between gap-3 py-2.5',
+            i < lines.length - 1 && 'border-b border-[#F0F1F3]',
+          )}
+        >
           <span className="text-muted-foreground">{k}</span>
           <span className="text-right font-medium">{v}</span>
         </div>
@@ -81,25 +109,58 @@ export function TotalRow({ label = 'Jami', value }: { label?: string; value: num
 export const inputClass = 'h-12 rounded-xl px-4 text-base md:text-base shadow-none'
 
 /** Label above a control: the form field used across the app. */
-export function Field({ label, children, htmlFor, className }: { label: ReactNode; children: ReactNode; htmlFor?: string; className?: string }) {
+export function Field({
+  label,
+  children,
+  htmlFor,
+  className,
+}: {
+  label: ReactNode
+  children: ReactNode
+  htmlFor?: string
+  className?: string
+}) {
   return (
     <div className={cn('flex flex-col gap-2', className)}>
-      <Label htmlFor={htmlFor} className="text-[13px] font-medium text-muted-foreground">{label}</Label>
+      <Label htmlFor={htmlFor} className="text-[13px] font-medium text-muted-foreground">
+        {label}
+      </Label>
       {children}
     </div>
   )
 }
 
-export function TextField({ label, value, onChange, placeholder, inputMode, autoFocus, invalid, className }: {
-  label: ReactNode; value: string; onChange: (v: string) => void; placeholder?: string
-  inputMode?: React.HTMLAttributes<HTMLInputElement>['inputMode']; autoFocus?: boolean; invalid?: boolean; className?: string
+export function TextField({
+  label,
+  value,
+  onChange,
+  placeholder,
+  inputMode,
+  autoFocus,
+  invalid,
+  className,
+}: {
+  label: ReactNode
+  value: string
+  onChange: (v: string) => void
+  placeholder?: string
+  inputMode?: React.HTMLAttributes<HTMLInputElement>['inputMode']
+  autoFocus?: boolean
+  invalid?: boolean
+  className?: string
 }) {
   const id = useId()
   return (
     <Field label={label} htmlFor={id} className={className}>
       <Input
-        id={id} value={value} onChange={(e) => onChange(e.target.value)} placeholder={placeholder}
-        inputMode={inputMode} autoFocus={autoFocus} aria-invalid={invalid || undefined} className={inputClass}
+        id={id}
+        value={value}
+        onChange={(e) => onChange(e.target.value)}
+        placeholder={placeholder}
+        inputMode={inputMode}
+        autoFocus={autoFocus}
+        aria-invalid={invalid || undefined}
+        className={inputClass}
       />
     </Field>
   )
@@ -110,13 +171,25 @@ export function UnitInput({ unit, className, ...props }: React.ComponentProps<ty
   return (
     <div className="relative">
       <Input {...props} className={cn(inputClass, 'pr-14', className)} />
-      <span className="pointer-events-none absolute top-1/2 right-4 -translate-y-1/2 text-muted-foreground">{unit}</span>
+      <span className="pointer-events-none absolute top-1/2 right-4 -translate-y-1/2 text-muted-foreground">
+        {unit}
+      </span>
     </div>
   )
 }
 
-export function MoneyField({ label, value, onChange, disabled, max }: {
-  label: string; value: number; onChange: (n: number) => void; disabled?: boolean; max?: number
+export function MoneyField({
+  label,
+  value,
+  onChange,
+  disabled,
+  max,
+}: {
+  label: string
+  value: number
+  onChange: (n: number) => void
+  disabled?: boolean
+  max?: number
 }) {
   const id = useId()
   return (
@@ -138,12 +211,27 @@ export function MoneyField({ label, value, onChange, disabled, max }: {
   )
 }
 
-export function Check({ checked, onChange, children }: { checked: boolean; onChange: (v: boolean) => void; children: ReactNode }) {
+export function Check({
+  checked,
+  onChange,
+  children,
+}: {
+  checked: boolean
+  onChange: (v: boolean) => void
+  children: ReactNode
+}) {
   const id = useId()
   return (
     <div className="flex items-center gap-2.5">
-      <Checkbox id={id} checked={checked} onCheckedChange={(v) => onChange(v === true)} className="size-5 cursor-pointer" />
-      <Label htmlFor={id} className="cursor-pointer text-[15px] font-normal">{children}</Label>
+      <Checkbox
+        id={id}
+        checked={checked}
+        onCheckedChange={(v) => onChange(v === true)}
+        className="size-5 cursor-pointer"
+      />
+      <Label htmlFor={id} className="cursor-pointer text-[15px] font-normal">
+        {children}
+      </Label>
     </div>
   )
 }
@@ -154,14 +242,28 @@ export function ChipButton({ className, ...props }: React.ComponentProps<'button
     <button
       type="button"
       {...props}
-      className={cn('inline-flex items-center justify-center outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50', chipVariants(), className)}
+      className={cn(
+        'inline-flex items-center justify-center outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50',
+        chipVariants(),
+        className,
+      )}
     />
   )
 }
 
 /** Controlled chip row with one selected value. */
-export function ChipSelect<T extends string>({ options, value, onChange, disabled = [], render }: {
-  options: readonly T[]; value: T; onChange: (v: T) => void; disabled?: readonly T[]; render?: (v: T) => ReactNode
+export function ChipSelect<T extends string>({
+  options,
+  value,
+  onChange,
+  disabled = [],
+  render,
+}: {
+  options: readonly T[]
+  value: T
+  onChange: (v: T) => void
+  disabled?: readonly T[]
+  render?: (v: T) => ReactNode
 }) {
   return (
     <div role="radiogroup" className="flex flex-wrap gap-2.5">
@@ -182,12 +284,24 @@ export function ChipSelect<T extends string>({ options, value, onChange, disable
   )
 }
 
-export function SegSelect<T extends string>({ options, value, onChange }: { options: readonly T[]; value: T; onChange: (v: T) => void }) {
+export function SegSelect<T extends string>({
+  options,
+  value,
+  onChange,
+}: {
+  options: readonly T[]
+  value: T
+  onChange: (v: T) => void
+}) {
   return <Seg items={[...options]} value={options.indexOf(value)} onChange={(i) => onChange(options[i])} />
 }
 
 export function FieldError({ children, className }: { children: ReactNode; className?: string }) {
-  return <span role="alert" className={cn('text-sm font-medium text-destructive', className)}>{children}</span>
+  return (
+    <span role="alert" className={cn('text-sm font-medium text-destructive', className)}>
+      {children}
+    </span>
+  )
 }
 
 /* ---------- Client picker ---------- */
@@ -196,12 +310,21 @@ export type ClientDraft = { name: string; phone: string; address: string; known?
 
 export const emptyClient: ClientDraft = { name: '', phone: '', address: '' }
 
-export function ClientPicker({ value, onChange, withAddress, error }: {
-  value: ClientDraft; onChange: (c: ClientDraft) => void; withAddress?: boolean; error?: string
+export function ClientPicker({
+  value,
+  onChange,
+  withAddress,
+  error,
+}: {
+  value: ClientDraft
+  onChange: (c: ClientDraft) => void
+  withAddress?: boolean
+  error?: string
 }) {
   const [query, setQuery] = useState('')
   const [isNew, setIsNew] = useState(false)
-  const matches = findClients(query).slice(0, 5)
+  const { clients, orders } = useOrders()
+  const matches = findClients(clients, query).slice(0, 5)
   const chosen = value.known
 
   const choose = (c: Client) => {
@@ -215,21 +338,36 @@ export function ClientPicker({ value, onChange, withAddress, error }: {
     setIsNew(true)
     setQuery('')
   }
-  const clear = () => { onChange(emptyClient); setIsNew(false) }
+  const clear = () => {
+    onChange(emptyClient)
+    setIsNew(false)
+  }
 
   return (
     <Card
       title="Mijoz"
       right={
-        chosen || isNew
-          ? <Button variant="link" className="h-auto p-0 text-[15px]" onClick={clear}>O'zgartirish</Button>
-          : <Button variant="link" className="h-auto p-0 text-[15px]" onClick={startNew}><Plus />Yangi mijoz</Button>
+        chosen || isNew ? (
+          <Button variant="link" className="h-auto p-0 text-[15px]" onClick={clear}>
+            O'zgartirish
+          </Button>
+        ) : (
+          <Button variant="link" className="h-auto p-0 text-[15px]" onClick={startNew}>
+            <Plus />
+            Yangi mijoz
+          </Button>
+        )
       }
     >
       {!chosen && !isNew && (
         <div className="flex flex-col gap-1.5">
           <Command shouldFilter={false} className="relative overflow-visible bg-transparent">
-            <div className={cn('rounded-xl border [&_[data-slot=command-input-wrapper]]:h-12 [&_[data-slot=command-input-wrapper]]:border-0 [&_[data-slot=command-input-wrapper]]:px-4', error && 'border-destructive')}>
+            <div
+              className={cn(
+                'rounded-xl border [&_[data-slot=command-input-wrapper]]:h-12 [&_[data-slot=command-input-wrapper]]:border-0 [&_[data-slot=command-input-wrapper]]:px-4',
+                error && 'border-destructive',
+              )}
+            >
               <CommandInput
                 autoFocus
                 value={query}
@@ -243,7 +381,12 @@ export function ClientPicker({ value, onChange, withAddress, error }: {
               <CommandList className="absolute top-[calc(100%+8px)] right-0 left-0 z-20 rounded-[14px] border bg-popover p-1.5 shadow-lg">
                 <CommandGroup className="p-0">
                   {matches.map((c) => (
-                    <CommandItem key={c.phone} value={c.phone} onSelect={() => choose(c)} className="cursor-pointer gap-3 rounded-[10px] px-3 py-2">
+                    <CommandItem
+                      key={c.phone}
+                      value={c.phone}
+                      onSelect={() => choose(c)}
+                      className="cursor-pointer gap-3 rounded-[10px] px-3 py-2"
+                    >
                       <Avatar name={c.name} className="size-8 text-xs" />
                       <span className="flex flex-col">
                         <span className="text-[15px] font-medium">{c.name}</span>
@@ -251,8 +394,13 @@ export function ClientPicker({ value, onChange, withAddress, error }: {
                       </span>
                     </CommandItem>
                   ))}
-                  <CommandItem value="__new" onSelect={startNew} className="cursor-pointer rounded-[10px] px-3 py-2.5 text-[15px] font-medium text-primary data-[selected=true]:text-primary">
-                    <Plus className="text-primary" />Yangi mijoz: {query.trim()}
+                  <CommandItem
+                    value="__new"
+                    onSelect={startNew}
+                    className="cursor-pointer rounded-[10px] px-3 py-2.5 text-[15px] font-medium text-primary data-[selected=true]:text-primary"
+                  >
+                    <Plus className="text-primary" />
+                    Yangi mijoz: {query.trim()}
                   </CommandItem>
                 </CommandGroup>
                 <CommandEmpty className="hidden" />
@@ -269,41 +417,79 @@ export function ClientPicker({ value, onChange, withAddress, error }: {
           <div className="flex min-w-0 flex-1 flex-col gap-0.5">
             <span className="text-base font-semibold">{chosen.name}</span>
             <span className="text-sm text-muted-foreground">
-              {chosen.phone} · {chosen.address}{chosen.telegram ? ' · Telegram ulangan' : ''}
+              {chosen.phone} · {chosen.address}
+              {chosen.telegram ? ' · Telegram ulangan' : ''}
             </span>
           </div>
-          <Badge variant="brand">{chosen.orders} ta buyurtma</Badge>
-          {chosen.debt > 0
-            ? <Badge variant="danger">Qarz {formatSum(chosen.debt)}</Badge>
-            : <Badge variant="success">Qarz yo'q</Badge>}
+          <KnownClientBadges client={chosen} orders={orders} />
         </div>
       )}
 
       {isNew && (
         <div className="grid grid-cols-[repeat(auto-fit,minmax(220px,1fr))] gap-3.5">
-          <TextField label="Ism familiya" autoFocus value={value.name} onChange={(name) => onChange({ ...value, name })} placeholder="Masalan, Dilshod Rahimov" />
-          <TextField label="Telefon" inputMode="tel" value={value.phone} onChange={(phone) => onChange({ ...value, phone })} placeholder="+998 90 000 00 00" />
+          <TextField
+            label="Ism familiya"
+            autoFocus
+            value={value.name}
+            onChange={(name) => onChange({ ...value, name })}
+            placeholder="Masalan, Dilshod Rahimov"
+          />
+          <TextField
+            label="Telefon"
+            inputMode="tel"
+            value={value.phone}
+            onChange={(phone) => onChange({ ...value, phone })}
+            placeholder="+998 90 000 00 00"
+          />
           {error && <FieldError className="col-span-full">{error}</FieldError>}
         </div>
       )}
 
       {withAddress && (chosen || isNew) && (
-        <TextField label="Manzil va mo'ljal" value={value.address} onChange={(address) => onChange({ ...value, address })} placeholder="Ko'cha, uy, xonadon · mo'ljal" />
+        <TextField
+          label="Manzil va mo'ljal"
+          value={value.address}
+          onChange={(address) => onChange({ ...value, address })}
+          placeholder="Ko'cha, uy, xonadon · mo'ljal"
+        />
       )}
     </Card>
+  )
+}
+
+function KnownClientBadges({ client, orders }: { client: Client; orders: Order[] }) {
+  const own = orders.filter((o) => phoneKey(o.phone) === phoneKey(client.phone) && o.status !== CANCELLED)
+  const debt = own.reduce((s, o) => s + o.rest, 0)
+  return (
+    <>
+      <Badge variant="brand">{own.length} ta buyurtma</Badge>
+      {debt > 0 ? <Badge variant="danger">Qarz {formatSum(debt)}</Badge> : <Badge variant="success">Qarz yo'q</Badge>}
+    </>
   )
 }
 
 /** Validates the client part of a form; returns an error message or ''. */
 export function clientError(c: ClientDraft) {
   if (!c.name.trim()) return 'Mijozni tanlang yoki yangi mijoz ismini kiriting'
-  if (!c.known && c.phone.replace(/\D/g, '').length < 9) return 'Telefon raqamini to\'liq kiriting'
+  if (!c.known && c.phone.replace(/\D/g, '').length < 9) return "Telefon raqamini to'liq kiriting"
   return ''
 }
 
 /** shadcn Select for a plain list of string options. size="sm" fits table cells. */
-export function SimpleSelect<T extends string>({ value, onChange, options, label, size = 'lg', className }: {
-  value: T; onChange: (v: T) => void; options: readonly T[]; label: string; size?: 'sm' | 'lg'; className?: string
+export function SimpleSelect<T extends string>({
+  value,
+  onChange,
+  options,
+  label,
+  size = 'lg',
+  className,
+}: {
+  value: T
+  onChange: (v: T) => void
+  options: readonly T[]
+  label: string
+  size?: 'sm' | 'lg'
+  className?: string
 }) {
   return (
     <Select value={value} onValueChange={(v) => onChange(v as T)}>
@@ -311,14 +497,20 @@ export function SimpleSelect<T extends string>({ value, onChange, options, label
         aria-label={label}
         className={cn(
           'w-full shadow-none',
-          size === 'lg' ? 'rounded-xl px-4 text-base data-[size=default]:h-12' : 'rounded-[10px] text-[15px] data-[size=default]:h-10',
+          size === 'lg'
+            ? 'rounded-xl px-4 text-base data-[size=default]:h-12'
+            : 'rounded-[10px] text-[15px] data-[size=default]:h-10',
           className,
         )}
       >
         <SelectValue />
       </SelectTrigger>
       <SelectContent>
-        {options.map((o) => <SelectItem key={o} value={o}>{o}</SelectItem>)}
+        {options.map((o) => (
+          <SelectItem key={o} value={o}>
+            {o}
+          </SelectItem>
+        ))}
       </SelectContent>
     </Select>
   )

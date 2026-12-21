@@ -1,5 +1,6 @@
 import { createContext, useCallback, useContext, useEffect, useState, type ReactNode } from 'react'
 import { formatSum } from '@/lib/format'
+import { CLIENTS, phoneKey, type Client } from './clients'
 import {
   CANCELLED,
   ORDERS,
@@ -14,6 +15,7 @@ import {
 
 const STORAGE_KEY = 'tizum.orders.v1'
 const EXPENSES_KEY = 'tizum.expenses.v1'
+const CLIENTS_KEY = 'tizum.clients.v1'
 
 type OrdersCtx = {
   orders: Order[]
@@ -21,6 +23,9 @@ type OrdersCtx = {
   setStatus: (id: string, status: string, note?: string) => void
   addPayment: (id: string, amount: number, method: PayMethod) => void
   cancelOrder: (id: string, reason: string) => void
+  clients: Client[]
+  /** Adds a client; returns false if the phone is already taken. */
+  addClient: (c: Client) => boolean
   expenses: Expense[]
   addExpense: (e: Omit<Expense, 'id' | 'at'>) => void
   nextId: (dir: Direction) => string
@@ -45,6 +50,16 @@ function load(): Order[] {
   return withSamplePayments(ORDERS)
 }
 
+function loadClients(): Client[] {
+  try {
+    const raw = localStorage.getItem(CLIENTS_KEY)
+    if (raw) return JSON.parse(raw) as Client[]
+  } catch {
+    /* ignore broken storage */
+  }
+  return CLIENTS
+}
+
 function loadExpenses(): Expense[] {
   try {
     const raw = localStorage.getItem(EXPENSES_KEY)
@@ -59,6 +74,20 @@ export function OrdersProvider({ children }: { children: ReactNode }) {
   const [orders, setOrders] = useState<Order[]>(load)
 
   const [expenses, setExpenses] = useState<Expense[]>(loadExpenses)
+  const [clients, setClients] = useState<Client[]>(loadClients)
+
+  useEffect(() => {
+    localStorage.setItem(CLIENTS_KEY, JSON.stringify(clients))
+  }, [clients])
+
+  const addClient = useCallback(
+    (c: Client) => {
+      if (clients.some((x) => phoneKey(x.phone) === phoneKey(c.phone))) return false
+      setClients((list) => [c, ...list])
+      return true
+    },
+    [clients],
+  )
 
   useEffect(() => {
     localStorage.setItem(STORAGE_KEY, JSON.stringify(orders))
@@ -74,7 +103,15 @@ export function OrdersProvider({ children }: { children: ReactNode }) {
     [],
   )
 
-  const addOrder = useCallback((order: Order) => setOrders((list) => [order, ...list]), [])
+  const addOrder = useCallback((order: Order) => {
+    setOrders((list) => [order, ...list])
+    // A new client named in an order joins the directory.
+    setClients((list) =>
+      list.some((c) => phoneKey(c.phone) === phoneKey(order.phone))
+        ? list
+        : [{ name: order.client, phone: order.phone, address: order.address ?? '' }, ...list],
+    )
+  }, [])
 
   const update = useCallback((id: string, fn: (o: Order) => Order) => {
     setOrders((list) => list.map((o) => (o.id === id ? fn(o) : o)))
@@ -131,11 +168,24 @@ export function OrdersProvider({ children }: { children: ReactNode }) {
   const reset = useCallback(() => {
     setOrders(withSamplePayments(ORDERS))
     setExpenses(sampleExpenses())
+    setClients(CLIENTS)
   }, [])
 
   return (
     <OrdersContext.Provider
-      value={{ orders, addOrder, setStatus, addPayment, cancelOrder, expenses, addExpense, nextId, reset }}
+      value={{
+        orders,
+        addOrder,
+        setStatus,
+        addPayment,
+        cancelOrder,
+        clients,
+        addClient,
+        expenses,
+        addExpense,
+        nextId,
+        reset,
+      }}
     >
       {children}
     </OrdersContext.Provider>

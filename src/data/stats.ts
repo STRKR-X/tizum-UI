@@ -3,6 +3,7 @@
  * Pure functions: pass `now` in so a page computes everything for one moment.
  */
 import { addDays, formatSum, parseDdmm, startOfDay } from '@/lib/format'
+import { phoneKey, type Client } from './clients'
 import { CANCELLED, isClosed, type Direction, type Expense, type Order, type PayMethod } from './orders'
 
 export const DIRECTIONS: Direction[] = ['Gilam', 'Ximchistka', 'Cleaning']
@@ -207,4 +208,49 @@ export function kassaTotals(rows: KassaRow[], opening = 0) {
     opening,
     inDrawer: opening + sum(cash) - sum(cashOut),
   }
+}
+
+/* ---------- Clients ---------- */
+
+export type ClientRow = Client & {
+  key: string
+  orders: Order[]
+  dirs: Direction[]
+  total: number
+  debt: number
+  open: number
+  last: Date | null
+  first: Date | null
+}
+
+export const REGULAR_MIN_ORDERS = 2
+
+/** Every client in the directory or in an order, with figures from their orders; latest order first. */
+export function clientRows(clients: Client[], orders: Order[], now: Date): ClientRow[] {
+  const byKey = new Map<string, Client>()
+  for (const c of clients) byKey.set(phoneKey(c.phone), c)
+  for (const o of orders) {
+    const key = phoneKey(o.phone)
+    if (!byKey.has(key)) byKey.set(key, { name: o.client, phone: o.phone, address: o.address ?? '' })
+  }
+  const rows = [...byKey.entries()].map(([key, c]): ClientRow => {
+    const own = orders
+      .filter((o) => phoneKey(o.phone) === key)
+      .sort((a, b) => createdAt(b, now).getTime() - createdAt(a, now).getTime())
+    const live = own.filter((o) => o.status !== CANCELLED)
+    const dates = own.map((o) => createdAt(o, now))
+    return {
+      ...c,
+      address: c.address || own.find((o) => o.address)?.address || '',
+      key,
+      orders: own,
+      dirs: DIRECTIONS.filter((d) => own.some((o) => o.dir === d)),
+      total: sum(live.map((o) => ({ amount: o.sum }))),
+      debt: sum(live.map((o) => ({ amount: o.rest }))),
+      open: own.filter((o) => !isClosed(o)).length,
+      last: dates[0] ?? null,
+      first: dates.at(-1) ?? null,
+    }
+  })
+  return rows.sort((a, b) => (b.last?.getTime() ?? 0) - (a.last?.getTime() ?? 0))
 }
